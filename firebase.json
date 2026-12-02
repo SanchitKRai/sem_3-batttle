@@ -1,0 +1,21 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "SEM III Battle Room",
+        "supportEmail": "sanchit.kumar.rai.skr@gmail.com",
+        "authorizedRedirectUris": [
+          "https://my-notes-d1f19.firebaseapp.com/__/auth/handler",
+          "https://sem3-batttle.vercel.app/__/auth/handler",
+          "http://localhost"
+        ]
+      }
+    }
+  },
+  "firestore": {
+    "database": "sem3-battle",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  }
+}

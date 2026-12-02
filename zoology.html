@@ -783,7 +783,8 @@ Urea              H₂N–CO–NH₂</div><ul><li><b>Nitrogen sources:</b> one N
   var views=["fill","define","full","diff","diagram","notes","long","doubts"];
   var got={};
   try{got=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){got={}}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}}
+  function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}}
+  function save(){saveLocal();if(window.__pyqSaveRemote)window.__pyqSaveRemote(got)}
 
   var cards=[].slice.call(document.querySelectorAll(".qcard"));
   var tabs=[].slice.call(document.querySelectorAll("#tabs a"));
@@ -900,8 +901,40 @@ Urea              H₂N–CO–NH₂</div><ul><li><b>Nitrogen sources:</b> one N
     if(e.target&&/input|textarea|select/i.test(e.target.tagName))return;
     if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
   });
+  window.__pyqApp={
+    getGot:function(){return Object.assign({},got)},
+    setGot:function(next){got=Object.assign({},next||{});saveLocal();render()}
+  };
   render();
 })();
+</script>
+<script type="module">
+import { mountAuthUI, loadSubjectProgress, saveSubjectProgress } from "./firebase-service.js";
+let currentUser = null;
+window.__pyqSaveRemote = (nextGot) => {
+  if (currentUser) {
+    saveSubjectProgress(currentUser.uid, "zoology", nextGot).catch((err) => console.warn("Firestore save error:", err));
+  }
+};
+mountAuthUI({
+  mountEl: document.querySelector(".top .grow"),
+  theme: "light",
+  onUserChange: async (user) => {
+    currentUser = user;
+    if (!user) return;
+    try {
+      const remoteGot = (await loadSubjectProgress(user.uid, "zoology")) || {};
+      const localGot = window.__pyqApp.getGot();
+      const merged = Object.assign({}, remoteGot, localGot);
+      window.__pyqApp.setGot(merged);
+      if (Object.keys(merged).length > Object.keys(remoteGot).length) {
+        await saveSubjectProgress(user.uid, "zoology", merged);
+      }
+    } catch (err) {
+      console.warn("Firestore sync error:", err);
+    }
+  }
+});
 </script>
 
 </body></html>
