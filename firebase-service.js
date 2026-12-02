@@ -230,11 +230,31 @@ function injectAuthStyles() {
       color: #ffb3b3; font-size: 13px; display: none;
     }
     .fb-err[data-show="true"] { display: block; }
+    .fb-gate {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(8, 11, 12, .82); backdrop-filter: blur(10px);
+      display: none; place-items: center; padding: 20px;
+      font-family: 'DM Sans', system-ui, sans-serif;
+    }
+    .fb-gate[data-locked="true"] { display: grid; }
+    .fb-gate-card {
+      width: min(420px, 100%); background: #101617; color: #f4f7f1;
+      border: 1px solid rgba(220,245,210,.2); border-radius: 22px; padding: 30px;
+      text-align: center; box-shadow: 0 24px 80px rgba(0,0,0,.55);
+    }
+    .fb-gate-card h2 { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+    .fb-gate-card p { margin: 0 0 22px; font-size: 14px; color: #9aa7a0; line-height: 1.6; }
+    .fb-gate-actions { display: flex; flex-direction: column; gap: 10px; }
+    .fb-gate-back {
+      color: #9aa7a0; font-size: 13px; text-decoration: none; margin-top: 6px;
+      display: inline-block;
+    }
+    .fb-gate-back:hover { color: #d9f58a; }
   `;
   document.head.appendChild(style);
 }
 
-export function mountAuthUI({ mountEl, theme = "dark", onUserChange } = {}) {
+export function mountAuthUI({ mountEl, theme = "dark", requireAuth = false, onUserChange, onModalClose } = {}) {
   injectAuthStyles();
 
   const slot = document.createElement("div");
@@ -325,16 +345,36 @@ export function mountAuthUI({ mountEl, theme = "dark", onUserChange } = {}) {
     emailInput.focus();
   }
 
-  function closeModal() {
+  function closeModal(dismissed = false) {
     backdrop.setAttribute("data-open", "false");
+    if (dismissed && typeof onModalClose === "function") onModalClose();
   }
 
-  closeBtn.addEventListener("click", closeModal);
+  let gate = null;
+  if (requireAuth) {
+    gate = document.createElement("div");
+    gate.className = "fb-gate";
+    gate.setAttribute("data-locked", "true");
+    gate.innerHTML = `
+      <div class="fb-gate-card">
+        <h2>Sign in required</h2>
+        <p>Sign in once with Google or Email to unlock this battle arena and sync your PYQ progress.</p>
+        <div class="fb-gate-actions">
+          <button type="button" class="fb-submit" id="fb-gate-signin">Sign in to continue</button>
+          <a class="fb-gate-back" href="index.html">&larr; Back to arena selection</a>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(gate);
+    gate.querySelector("#fb-gate-signin").addEventListener("click", openModal);
+  }
+
+  closeBtn.addEventListener("click", () => closeModal(true));
   backdrop.addEventListener("click", (e) => {
-    if (e.target === backdrop) closeModal();
+    if (e.target === backdrop) closeModal(true);
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && backdrop.getAttribute("data-open") === "true") closeModal();
+    if (e.key === "Escape" && backdrop.getAttribute("data-open") === "true") closeModal(true);
   });
 
   tabIn.addEventListener("click", () => setMode("in"));
@@ -405,6 +445,12 @@ export function mountAuthUI({ mountEl, theme = "dark", onUserChange } = {}) {
 
   subscribeAuth(async (user) => {
     renderSlot(user);
+    if (gate) {
+      gate.setAttribute("data-locked", user ? "false" : "true");
+      if (!user && backdrop.getAttribute("data-open") !== "true") {
+        openModal();
+      }
+    }
     if (user) {
       try {
         await syncUserProfile(user);

@@ -33,11 +33,44 @@ main{width:min(1120px,calc(100% - 40px));margin:auto;position:relative;z-index:1
 </section>
 <footer class="footer"><span>Built for the ones who show up.</span><strong>LEARN · RECALL · CONQUER</strong></footer>
 </main>
-<script>
-(function(){document.querySelectorAll('.arena').forEach(function(card){card.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();var f=document.getElementById('flash');f.classList.add('go');setTimeout(function(){location.href=card.href},180)})})})();
-</script>
 <script type="module">
 import { mountAuthUI } from "./firebase-service.js";
-mountAuthUI({ mountEl: document.getElementById("auth-mount"), theme: "dark" });
+
+let currentUser = null;
+let pendingHref = null;
+
+function enterArena(href) {
+  const f = document.getElementById("flash");
+  if (f) f.classList.add("go");
+  setTimeout(() => { location.href = href; }, 180);
+}
+
+const authUI = mountAuthUI({
+  mountEl: document.getElementById("auth-mount"),
+  theme: "dark",
+  onUserChange: (user) => {
+    currentUser = user;
+    if (user && pendingHref) {
+      const target = pendingHref;
+      pendingHref = null;
+      enterArena(target);
+    }
+  },
+  onModalClose: () => {
+    pendingHref = null;
+  }
+});
+
+document.querySelectorAll(".arena").forEach((card) => {
+  card.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (currentUser) {
+      enterArena(card.href);
+    } else {
+      pendingHref = card.href;
+      authUI.openModal();
+    }
+  });
+});
 </script>
 </body></html>

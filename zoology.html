@@ -919,6 +919,7 @@ window.__pyqSaveRemote = (nextGot) => {
 mountAuthUI({
   mountEl: document.querySelector(".top .grow"),
   theme: "light",
+  requireAuth: true,
   onUserChange: async (user) => {
     currentUser = user;
     if (!user) return;
