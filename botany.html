@@ -998,3 +998,122 @@ td+td,th+th{border-left:1px solid var(--line)}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}}
 
   var cards=[].slice.call(document.querySelectorAll(".qcard"));
+  var tabs=[].slice.call(document.querySelectorAll("#tabs a"));
+  var filter="all", hideDone=false, auto=false, round=null, idx=0, lastView=null;
+
+  function $(id){return document.getElementById(id)}
+  function cur(){var h=(location.hash||"").slice(1);return views.indexOf(h)>-1?h:"fill"}
+  function secCards(v){var k=SECMAP[v];return cards.filter(function(c){return c.dataset.sec===k})}
+  function passes(c){
+    if(filter!=="all"&&c.dataset.b.split(" ").indexOf(filter)<0)return false;
+    if(hideDone&&got[c.dataset.id])return false;
+    return true;
+  }
+  function seq(v){
+    if(round&&round.view===v)return round.list.map(function(id){return cards.filter(function(c){return c.dataset.id===id})[0]});
+    return secCards(v).filter(passes);
+  }
+  function firstUndone(list){
+    for(var i=0;i<list.length;i++){if(!got[list[i].dataset.id])return i}
+    return 0;
+  }
+  function setAnswer(c,open){
+    var a=c.querySelector(".answer"), b=c.querySelector(".show");
+    a.hidden=!open;b.setAttribute("aria-expanded",open);
+    b.firstChild.nodeValue=open?"Hide answer ":"Show answer ";
+    b.lastChild.textContent=open?"↑":"↓";
+  }
+  function render(){
+    var v=cur(), isD=(v==="doubts");
+    tabs.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"true":"false")});
+    var info=INFO[v];
+    $("sectitle").textContent=isD?"Doubts":info[0];
+    $("secsub").textContent=isD?"Things I fixed, and things to check with your teacher.":info[1];
+    $("secmarks").textContent=isD?"":info[2];
+    $("secmarks").hidden=isD;
+    $("filters").hidden=isD;
+    $("navrow").hidden=isD;$("tickline").hidden=isD;
+    $("doubtview").hidden=!isD;
+    cards.forEach(function(c){c.hidden=true});
+    if(isD){$("empty").hidden=true;updateProgress();return}
+    var list=seq(v);
+    if(v!==lastView){idx=firstUndone(list);lastView=v}
+    if(idx>=list.length)idx=Math.max(0,list.length-1);
+    $("empty").hidden=list.length>0;
+    $("navrow").hidden=list.length===0;
+    var c=list[idx];
+    if(c){
+      c.hidden=false;
+      var box=c.querySelector("input[type=checkbox]");box.checked=!!got[c.dataset.id];
+      setAnswer(c,auto);
+    }
+    var inRound=round&&round.view===v;
+    $("note").textContent=list.length?((inRound?"Quick round · ":"Question ")+(idx+1)+" of "+list.length):"";
+    $("prev").disabled=idx<=0;
+    var last=idx>=list.length-1;
+    $("next").disabled=last;
+    $("next").firstChild.nodeValue=last?"That's the last one ":"Next question ";
+    $("next").hidden=false;
+    if(last&&list.length&&idx===0){$("note").textContent=list.length+" of "+list.length}
+    updateProgress();
+  }
+  function updateProgress(){
+    var total=cards.length,n=cards.filter(function(c){return got[c.dataset.id]}).length;
+    $("pn").textContent=n+" / "+total+" done";
+    $("barfill").style.width=(total?n*100/total:0)+"%";
+  }
+  function go(d){
+    var list=seq(cur());
+    var n=idx+d;if(n<0||n>=list.length)return;
+    idx=n;render();
+    var w=$("sectitle");if(w&&w.scrollIntoView){try{w.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}}
+  }
+
+  cards.forEach(function(c){
+    c.querySelector(".show").addEventListener("click",function(){setAnswer(c,c.querySelector(".answer").hidden)});
+    c.querySelector("input[type=checkbox]").addEventListener("change",function(e){
+      if(e.target.checked)got[c.dataset.id]=1;else delete got[c.dataset.id];
+      save();updateProgress();
+    });
+  });
+  $("prev").addEventListener("click",function(){go(-1)});
+  $("next").addEventListener("click",function(){go(1)});
+  $("battles").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    filter=b.dataset.f;round=null;idx=0;lastView=null;
+    [].forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    render();
+  });
+  $("hidedone").addEventListener("click",function(){
+    hideDone=!hideDone;this.setAttribute("aria-pressed",hideDone);round=null;lastView=null;render();
+  });
+  $("revealall").addEventListener("click",function(){
+    auto=!auto;this.setAttribute("aria-pressed",auto);this.textContent=auto?"Hide all":"Reveal all";render();
+  });
+  $("quick").addEventListener("click",function(){
+    var v=cur();if(v==="doubts"){location.hash="#fill";v="fill"}
+    var list=secCards(v).filter(passes).filter(function(c){return !got[c.dataset.id]}).slice(0,5);
+    if(!list.length){round=null;lastView=null;render();return}
+    round={view:v,list:list.map(function(c){return c.dataset.id})};
+    idx=0;lastView=v;render();
+    var w=$("sectitle");if(w&&w.scrollIntoView){try{w.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}}
+  });
+  $("copybtn").addEventListener("click",function(){
+    var v=cur();if(v==="doubts")return;
+    var txt=secCards(v).filter(passes).map(function(c){
+      return c.querySelector(".q").textContent.trim()+"\n"+c.querySelector(".ans").textContent.replace(/\s+/g," ").trim();
+    }).join("\n\n");
+    var lab=$("copylab");
+    function done(ok){lab.textContent=ok?"Copied":"Copy blocked";setTimeout(function(){lab.textContent="Copy notes"},1600)}
+    try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  });
+  window.addEventListener("hashchange",function(){round=null;lastView=null;render();window.scrollTo(0,0)});
+  document.addEventListener("keydown",function(e){
+    if(e.target&&/input|textarea|select/i.test(e.target.tagName))return;
+    if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
+  });
+  render();
+})();
+</script>
+
+</body></html>
