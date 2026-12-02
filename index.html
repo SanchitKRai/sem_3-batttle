@@ -25,7 +25,7 @@ main{width:min(1120px,calc(100% - 40px));margin:auto;position:relative;z-index:1
 <body>
 <div class="ambient a1"></div><div class="ambient a2"></div><div class="flash" id="flash"></div>
 <main>
-<header class="top"><div class="logo"><span class="sigil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l14 10M19 7 5 17"/><circle cx="12" cy="12" r="8.5"/></svg></span><span>SEM III <span style="color:var(--lime)">/</span> BATTLE ROOM</span></div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div class="term">B.Sc. Life Sciences · 2026</div><div id="auth-mount"></div></div></header>
+<header class="top"><div class="logo"><span class="sigil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7l14 10M19 7 5 17"/><circle cx="12" cy="12" r="8.5"/></svg></span><span>SEM III <span style="color:var(--lime)">/</span> BATTLE ROOM</span></div><div class="term">B.Sc. Life Sciences · 2026</div></header>
 <section class="hero"><div class="eyebrow"><i class="pulse"></i> THE ARENA IS OPEN <i class="pulse"></i></div><h1><span class="title-line">YOUR SYLLABUS.</span><span class="title-line accent">YOUR BATTLE.</span></h1><p class="intro">Two subjects. One mission: own your semester. Choose your arena, sharpen your recall, and turn those PYQs into your strongest weapon.</p><div class="instruction">CHOOSE YOUR BATTLE <span>✳</span> BUILD YOUR AURA</div></section>
 <section class="arena-grid" aria-label="Choose a subject">
 <a class="arena zoo" href="zoology.html"><div class="arena-head"><span class="index">ARENA 01 / ZOOLOGY</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 3-6 5-6 9a6 6 0 0 0 12 0c0-4-3.5-6-6-9Z"/><path d="M9 14c.4 1.5 1.4 2.2 3 2.2"/><path d="M5 5 3 3m16 2 2-2"/></svg></span></div><h2>ZOO BATTLE</h2><p>Cells, systems, concepts &amp; every question between you and that perfect recall.</p><div class="bottom"><span>Enter zoology arena</span><span class="arrow">↗</span></div></a>
@@ -33,44 +33,7 @@ main{width:min(1120px,calc(100% - 40px));margin:auto;position:relative;z-index:1
 </section>
 <footer class="footer"><span>Built for the ones who show up.</span><strong>LEARN · RECALL · CONQUER</strong></footer>
 </main>
-<script type="module">
-import { mountAuthUI } from "./firebase-service.js";
-
-let currentUser = null;
-let pendingHref = null;
-
-function enterArena(href) {
-  const f = document.getElementById("flash");
-  if (f) f.classList.add("go");
-  setTimeout(() => { location.href = href; }, 180);
-}
-
-const authUI = mountAuthUI({
-  mountEl: document.getElementById("auth-mount"),
-  theme: "dark",
-  onUserChange: (user) => {
-    currentUser = user;
-    if (user && pendingHref) {
-      const target = pendingHref;
-      pendingHref = null;
-      enterArena(target);
-    }
-  },
-  onModalClose: () => {
-    pendingHref = null;
-  }
-});
-
-document.querySelectorAll(".arena").forEach((card) => {
-  card.addEventListener("click", (e) => {
-    e.preventDefault();
-    if (currentUser) {
-      enterArena(card.href);
-    } else {
-      pendingHref = card.href;
-      authUI.openModal();
-    }
-  });
-});
+<script>
+(function(){document.querySelectorAll('.arena').forEach(function(card){card.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();var f=document.getElementById('flash');f.classList.add('go');setTimeout(function(){location.href=card.href},180)})})})();
 </script>
 </body></html>
