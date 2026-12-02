@@ -36,4 +36,8 @@ main{width:min(1120px,calc(100% - 40px));margin:auto;position:relative;z-index:1
 <script>
 (function(){document.querySelectorAll('.arena').forEach(function(card){card.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();var f=document.getElementById('flash');f.classList.add('go');setTimeout(function(){location.href=card.href},180)})})})();
 </script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body></html>
