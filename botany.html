@@ -173,6 +173,7 @@ td+td,th+th{border-left:1px solid var(--line)}
     <div class="tagline">Learn a little. Remember a lot.</div>
     <div class="grow">
       <a class="hbtn" href="#doubts" style="text-decoration:none">My doubts</a>
+      <a class="hbtn out" id="feedbackbtn" href="https://forms.gle/qAQNKeb6pweEqQAi9" target="_blank" rel="noopener noreferrer" style="text-decoration:none" title="Share feedback"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Feedback</span></a>
       <button class="hbtn out" id="copybtn" type="button"><span aria-hidden="true">↓</span><span id="copylab">Copy notes</span></button>
     </div>
   </header>
@@ -1112,6 +1113,11 @@ td+td,th+th{border-left:1px solid var(--line)}
     if(e.target&&/input|textarea|select/i.test(e.target.tagName))return;
     if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
   });
+  (function(){
+    var fb=$("feedbackbtn");if(!fb)return;
+    try{if(localStorage.getItem("sem3-feedback-given")==="1"){fb.hidden=true;return}}catch(e){}
+    fb.addEventListener("click",function(){try{localStorage.setItem("sem3-feedback-given","1")}catch(e){}fb.hidden=true});
+  })();
   render();
 })();
 </script>
