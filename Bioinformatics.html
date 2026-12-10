@@ -1,0 +1,885 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bioinformatics PYQ Battles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Layout: study room. Header, green hero with lime challenge card, numbered tabs, one question card at a time with a recall sidebar. Single light theme taken from the Figma file. */
+:root{
+  --bg:#f6f7f1; --card:#ffffff; --green:#164b3a; --ink:#183d32; --ink2:#244d39; --mute:#64736b; --mute2:#879287;
+  --lime:#d9f58a; --sage:#e0ebcf; --line:#dce3d8; --line2:#cbd5c8; --track:#4d7565; --wash:#f5f7f0; --pale:#eaf1e1;
+  --lav:#eae5f4; --lav-d:#6a4c8e; --lav-t:#3f3155; --lav-m:#695d79; --lav-b:#ddd4eb; --cream:#f0e8d8; --cream-t:#66502c; --cream-m:#796749;
+  --font:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.wrap{max-width:1344px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+/* header */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{width:44px;height:44px;border-radius:14px;background:var(--green);display:grid;place-items:center;flex:none}
+.brand{font-weight:700;font-size:23px;line-height:1.2;color:var(--ink)}
+.eyebrow{font-weight:700;font-size:11px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.tagline{color:var(--mute);font-size:14px;flex:1;text-align:center}
+.hbtn{height:42px;border-radius:12px;padding:0 22px;font-size:15px;font-weight:500;color:var(--ink);display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;background:#fff}
+.hbtn.out{background:transparent;border-color:var(--line2);font-weight:500}
+@media (max-width:760px){.tagline{display:none}.top{justify-content:space-between}.top .grow{flex:1}}
+.top .grow{flex:0 0 auto}
+@media (min-width:761px){.top .grow{display:contents}}
+
+/* hero */
+.hero{background:var(--green);border-radius:24px;padding:28px 32px;display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:28px;align-items:center;color:#fff}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding:24px 20px}}
+.hero .kick{color:var(--lime);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,6.4vw,39px);line-height:1.2;font-weight:700;margin:12px 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.hero .course{font-size:18px;font-weight:500;color:#e2eddf;margin:0 0 6px}
+.hero .lead{font-size:15px;color:#d3e1d6;margin:0}
+.progress{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.progress .lab{font-weight:700;font-size:11px;letter-spacing:.06em;color:#d3e1d6;text-transform:uppercase}
+.track{flex:1;min-width:120px;max-width:510px;height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--lime);border-radius:3px;transition:width .3s}
+.pcount{font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.goal{background:var(--lime);color:var(--green);border-radius:18px;padding:22px 24px 24px}
+.goal .gk{font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.goal h2{font-size:27px;line-height:1.3;font-weight:700;color:var(--ink);margin:8px 0 6px}
+.goal p{margin:0 0 22px;font-size:14px}
+.goal button{width:100%;height:44px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;padding:0 22px}
+.goal button span{color:var(--lime);font-size:18px}
+
+/* tabs */
+.tabs{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:1 0 auto;min-width:120px;height:50px;border-radius:12px;background:#fff;color:#43564a;font-weight:500;font-size:14px;text-decoration:none;display:flex;align-items:center;gap:12px;padding:0 16px}
+.tabs a b{font-size:11px;color:var(--mute2);font-weight:700}
+.tabs a[aria-current="true"]{background:var(--green);color:#fff;font-weight:700}
+.tabs a[aria-current="true"] b{color:var(--lime)}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.filters .lab{font-weight:700;font-size:11px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.chip{height:40px;border-radius:20px;padding:0 17px;font-size:13px;font-weight:500;color:var(--ink2);background:transparent;border:1px solid #cfd9ca}
+.chip[aria-pressed="true"]{background:var(--sage);border-color:var(--sage);font-weight:700}
+.filters .sp{flex:1}
+.sw{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:#526557;background:none;border:0;padding:6px 0}
+.sw i{width:30px;height:18px;border-radius:9px;background:#d5ddd0;position:relative;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-pressed="true"] i{background:var(--green)}
+.sw[aria-pressed="true"] i::after{left:14px}
+.link{background:none;border:0;font-weight:700;font-size:13px;color:var(--ink2);padding:6px 0}
+
+/* workspace */
+.work{display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:24px;align-items:start}
+@media (max-width:1000px){.work{grid-template-columns:minmax(0,1fr)}}
+.sechead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.sechead h2{font-size:27px;line-height:1.3;font-weight:700;color:var(--ink);margin:0}
+.sechead p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+.marks{background:#e6ebdf;color:#43564a;font-size:13px;font-weight:500;border-radius:16px;padding:6px 17px;white-space:nowrap}
+
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 26px 0;overflow:hidden}
+.qtop{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.num{width:48px;height:48px;border-radius:14px;background:var(--pale);color:var(--ink2);font-weight:700;font-size:22px;display:grid;place-items:center;flex:none;font-variant-numeric:tabular-nums}
+.qlabel{display:flex;flex-direction:column;flex:1;min-width:150px}
+.kind{font-weight:700;font-size:11px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
+.course{font-size:14px;font-weight:500;color:#43564a}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#f3f5ee;color:#526557;font-size:13px;font-weight:500;border-radius:16px;padding:6px 20px;white-space:nowrap}
+.pill.lime{background:var(--lime);color:var(--green);font-weight:700;padding:6px 14px}
+.q{font-size:clamp(21px,4.6vw,29px);line-height:1.4;font-weight:500;color:var(--ink);margin:32px 0 28px;text-wrap:pretty}
+.q.small{font-size:clamp(19px,3.8vw,23px)}
+.hint{background:var(--wash);color:var(--mute);font-size:14px;border-radius:10px;padding:10px 16px;margin:0 0 26px}
+.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid #e4e9df;margin:0 -26px;padding:18px 26px}
+.show{height:32px;border:0;border-radius:9px;background:var(--green);color:#fff;font-weight:700;font-size:14px;padding:0 18px;display:inline-flex;align-items:center;gap:36px;min-height:36px}
+.show span{color:var(--lime);font-size:17px}
+.nopeek{font-size:13px;color:var(--mute);flex:1;min-width:160px}
+.got{display:inline-flex;align-items:center;gap:11px;font-weight:700;font-size:16px;color:var(--ink2);cursor:pointer;min-height:36px}
+.got input{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1px solid #8c9d8d;border-radius:5px;margin:0;background:#fff;display:grid;place-items:center;cursor:pointer}
+.got input:checked{background:var(--green);border-color:var(--green)}
+.got input:checked::after{content:"";width:5px;height:10px;border:solid var(--lime);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.answer{border-top:1px solid #e4e9df;margin:0 -26px;padding:22px 26px 26px;background:#fbfcf8}
+.ans{min-width:0;color:#0e2a20;font-size:16px}
+.ans p{margin:0 0 10px}
+.ans .big{font-size:26px;font-weight:700;line-height:1.3;color:var(--ink)}
+.ans ul{margin:0 0 10px;padding-left:20px}
+.ans li{margin:0 0 7px}
+.ans b{color:var(--ink)}
+.trick{background:var(--lime);color:var(--green);border-radius:12px;padding:12px 16px;font-size:14px;margin:14px 0 0 !important}
+.trick span{display:block;font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.warn{font-size:13px;color:var(--mute);background:var(--wash);border-radius:10px;padding:10px 14px;margin-top:10px !important}
+.tf{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:12px;margin-right:6px}
+.tf.yes{background:var(--green);color:var(--lime)}
+.tf.no{background:#f0e8d8;color:var(--cream-t)}
+.tw{overflow-x:auto;margin-bottom:8px;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:14px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--pale);color:var(--ink2);font-weight:700;font-size:13px}
+td+td,th+th{border-left:1px solid var(--line)}
+.ans img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.svgd{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px}
+.fig{margin:10px 0}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0}
+.sg figure{margin:0;text-align:center;font-size:12px;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.sg b{color:var(--ink)}
+.stom{width:100%;max-width:120px;color:var(--ink)}
+
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.nav .note{font-size:13px;color:var(--mute);text-align:center;flex:1;min-width:140px}
+.prev{height:40px;border:0;border-radius:10px;background:#e8ece1;color:var(--ink2);font-size:13px;padding:0 16px}
+.prev:disabled{background:#ebefe5;color:#859080;cursor:default}
+.next{height:48px;border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:700;font-size:14px;padding:0 15px 0 16px;display:inline-flex;align-items:center;gap:22px}
+.next span{color:var(--lime);font-size:17px}
+.next:disabled{opacity:.45;cursor:default}
+.tick{font-size:13px;color:var(--mute);margin:18px 0 0}
+
+.side{display:flex;flex-direction:column;gap:20px}
+.recall{background:var(--lav);border-radius:20px;padding:24px}
+.recall .rk{font-weight:700;font-size:11px;letter-spacing:.06em;color:#64517d;text-transform:uppercase}
+.recall h3{font-size:29px;line-height:1.4;font-weight:700;color:var(--lav-t);margin:4px 0 0}
+.recall .rs{font-size:14px;color:var(--lav-m);margin:2px 0 26px}
+.step{display:flex;gap:14px;margin-bottom:22px}
+.step:last-child{margin-bottom:0}
+.step i{font-style:normal;flex:none;width:34px;height:34px;border-radius:12px;background:var(--lav-b);color:#59466e;font-weight:700;font-size:15px;display:grid;place-items:center}
+.step:first-of-type i{background:var(--lav-d);color:#fff}
+.step b{display:block;font-size:16px;color:var(--lav-t);line-height:1.4}
+.step span{display:block;font-size:13px;color:var(--lav-m)}
+.stuck{background:var(--cream);border-radius:18px;padding:22px 24px}
+.stuck h4{margin:0 0 8px;font-size:17px;font-weight:700;color:var(--cream-t)}
+.stuck p{margin:0;font-size:14px;color:var(--cream-m)}
+.stuck a{color:var(--cream-t);font-weight:700}
+
+.doubtcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
+.doubtcard h3{font-size:18px;color:var(--ink);margin:22px 0 8px}
+.doubtcard h3:first-child{margin-top:0}
+.doubtcard p,.doubtcard li{font-size:15px;color:#0e2a20}
+.doubtcard ul{padding-left:20px;margin:0 0 6px}
+.empty{background:#fff;border:1px dashed var(--line2);border-radius:20px;padding:36px 20px;text-align:center;color:var(--mute)}
+
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:13px;padding-top:6px}
+.foot b{font-size:11px;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;overflow-x:auto;white-space:pre;margin:10px 0}
+.ans h4{margin:12px 0 6px;font-size:15px;color:var(--ink)}
+.fintro{margin:0 0 14px;color:var(--mute);font-size:14px}
+.fgroup{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px 12px;margin:0 0 16px}
+.fgroup h3{margin:0;font-size:20px;line-height:1.3;color:var(--ink)}
+.fsub{margin:2px 0 12px;color:var(--mute);font-size:13px}
+.frow{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px 18px;padding:12px 0;border-top:1px solid #e4e9df;align-items:baseline}
+@media (max-width:640px){.frow{grid-template-columns:minmax(0,1fr)}.fgroup{padding:18px 16px 10px}}
+.fname{font-weight:700;font-size:14px;color:var(--ink2)}
+.fx{display:block;font-size:16px;color:#0e2a20;background:var(--wash);border-radius:8px;padding:6px 10px;overflow-x:auto;overflow-wrap:anywhere}
+.fnote{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.ftip{background:var(--lime);color:var(--green);border-radius:12px;padding:12px 16px;font-size:14px;margin:6px 0 12px}
+.ftip span{display:block;font-weight:700;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.xb{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+.ans sub,.fx sub{font-size:.75em}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="mark" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d9f58a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></svg>
+    </div>
+    <div class="brand">Bioinformatics PYQ Battles</div>
+    <div class="eyebrow">Study room</div>
+    <div class="tagline">Learn a little. Remember a lot.</div>
+    <div class="grow">
+      <a class="hbtn" href="#doubts" style="text-decoration:none">My doubts</a>
+      <button class="hbtn out" id="copybtn" type="button"><span aria-hidden="true">↓</span><span id="copylab">Copy notes</span></button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Welcome and progress">
+    <div>
+      <div class="kick">Botany DSE and Applied Life Sciences / Sem III</div>
+      <h1>Small steps. Stronger recall.</h1>
+      <p class="course">Biostatistics and Bioinformatics</p>
+      <p class="lead">Two papers, one section at a time. You've got this.</p>
+      <div class="progress"><span class="lab">Your progress</span><div class="track"><i id="barfill"></i></div><span class="pcount" id="pn">0 / 80 done</span></div>
+    </div>
+    <div class="goal">
+      <div class="gk">Today's little challenge</div>
+      <h2>Just 5 questions.</h2>
+      <p>A small win is still a win.</p>
+      <button type="button" id="quick">Start a quick round <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Practice categories">
+    <a href="#expand"><b>01</b>Expand</a><a href="#fill"><b>02</b>Fill blanks</a><a href="#tf"><b>03</b>True / False</a><a href="#define"><b>04</b>Define</a><a href="#diff"><b>05</b>Differentiate</a><a href="#notes"><b>06</b>Short notes</a><a href="#long"><b>07</b>Long Q</a><a href="#num"><b>08</b>Numericals</a><a href="#formulas"><b>09</b>Formulas</a><a href="#doubts"><b>10</b>Doubts</a>
+  </nav>
+
+  <div class="filters" id="filters">
+    <span class="lab">Paper</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap" id="battles" role="group" aria-label="Filter by paper">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">All papers</button>
+      <button class="chip" type="button" data-f="1" aria-pressed="false">P1 · 1280</button>
+      <button class="chip" type="button" data-f="2" aria-pressed="false">P2 · 7157</button>
+    </div>
+    <span class="sp"></span>
+    <button class="sw" type="button" id="hidedone" aria-pressed="false"><i></i>Hide done</button>
+    <button class="link" type="button" id="revealall" aria-pressed="false">Reveal all</button>
+  </div>
+
+  <main class="work">
+    <div>
+      <div class="sechead"><div><h2 id="sectitle">Fill in the blanks</h2><p id="secsub"></p></div><span class="marks" id="secmarks"></span></div>
+      <div id="stage"><article class="qcard" data-id="ex-1" data-sec="ex" data-b="1 2" hidden>
+<div class="qtop"><div class="num">01</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Expand: <b>NCBI</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-1">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-1"><input type="checkbox" id="chk-ex-1" data-id="ex-1"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>National Center for Biotechnology Information</p><p>A US institute (part of NIH). It runs GenBank, PubMed, BLAST and PubChem.</p><p class="trick"><span>Remember</span>NCBI = one big library that holds GenBank, PubMed and BLAST.</p></div></div>
+</article><article class="qcard" data-id="ex-2" data-sec="ex" data-b="1" hidden>
+<div class="qtop"><div class="num">02</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Expand: <b>PDB</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-2">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-2"><input type="checkbox" id="chk-ex-2" data-id="ex-2"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Protein Data Bank</p><p>A free store of 3D structures of proteins and nucleic acids.</p><p class="trick"><span>Remember</span>PDB = the photo album of proteins.</p></div></div>
+</article><article class="qcard" data-id="ex-3" data-sec="ex" data-b="1 2" hidden>
+<div class="qtop"><div class="num">03</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Expand: <b>BLAST</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-3">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-3"><input type="checkbox" id="chk-ex-3" data-id="ex-3"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Basic Local Alignment Search Tool</p><p>Quickly finds sequences similar to your query in a database.</p><p class="trick"><span>Remember</span>BLAST = blasts through a database to find look-alikes. Local = matching pieces only.</p></div></div>
+</article><article class="qcard" data-id="ex-4" data-sec="ex" data-b="1" hidden>
+<div class="qtop"><div class="num">04</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Expand: <b>MEGA</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-4">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-4"><input type="checkbox" id="chk-ex-4" data-id="ex-4"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Molecular Evolutionary Genetics Analysis</p><p>A software for aligning sequences and drawing phylogenetic trees.</p><p class="trick"><span>Remember</span>MEGA = the tree-maker software.</p></div></div>
+</article><article class="qcard" data-id="ex-5" data-sec="ex" data-b="1" hidden>
+<div class="qtop"><div class="num">05</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Expand: <b>OTU</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-5">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-5"><input type="checkbox" id="chk-ex-5" data-id="ex-5"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Operational Taxonomic Unit</p><p>A working group name for similar organisms or sequences when the species name is not known.</p><p class="trick"><span>Remember</span>OTU = a temporary label, like 'Group 1' before you know the real names.</p></div></div>
+</article><article class="qcard" data-id="ex-6" data-sec="ex" data-b="1" hidden>
+<div class="qtop"><div class="num">06</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Expand: <b>MSA</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-6">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-6"><input type="checkbox" id="chk-ex-6" data-id="ex-6"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Multiple Sequence Alignment</p><p>Aligning three or more sequences together to see conserved regions.</p><p class="trick"><span>Remember</span>Multiple = many. Pairwise = just two.</p></div></div>
+</article><article class="qcard" data-id="ex-7" data-sec="ex" data-b="2" hidden>
+<div class="qtop"><div class="num">07</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Expand: <b>BLOSUM</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-7">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-7"><input type="checkbox" id="chk-ex-7" data-id="ex-7"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>BLOcks SUbstitution Matrix</p><p>A score table for amino acid swaps, made from conserved blocks of proteins.</p><p class="trick"><span>Remember</span>BLOSUM = built from BLOcks.</p></div></div>
+</article><article class="qcard" data-id="ex-8" data-sec="ex" data-b="2" hidden>
+<div class="qtop"><div class="num">08</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Expand: <b>OMIM</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-8">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-8"><input type="checkbox" id="chk-ex-8" data-id="ex-8"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Online Mendelian Inheritance in Man</p><p>A catalogue of human genes and genetic disorders.</p><p class="trick"><span>Remember</span>OMIM = the 'who-has-which-genetic-disease' book (Mendel + Man).</p></div></div>
+</article><article class="qcard" data-id="ex-9" data-sec="ex" data-b="2" hidden>
+<div class="qtop"><div class="num">09</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Expand: <b>ORF</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-9">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-9"><input type="checkbox" id="chk-ex-9" data-id="ex-9"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Open Reading Frame</p><p>A stretch of codons that starts at a start codon (ATG) and has no stop codon in between. It can code for a protein.</p><p class="trick"><span>Remember</span>Open = no stop sign on the road.</p></div></div>
+</article><article class="qcard" data-id="ex-10" data-sec="ex" data-b="2" hidden>
+<div class="qtop"><div class="num">10</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Expand: <b>PIR</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-10">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-10"><input type="checkbox" id="chk-ex-10" data-id="ex-10"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Protein Information Resource</p><p>A protein sequence database started by Margaret Dayhoff.</p><p class="trick"><span>Remember</span>PIR = Dayhoff's protein database.</p></div></div>
+</article><article class="qcard" data-id="ex-11" data-sec="ex" data-b="1 2" hidden>
+<div class="qtop"><div class="num">11</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span><span class="pill">P2 · 7157</span><span class="pill lime">Added</span></div></div>
+<p class="q">Expand: <b>EMBL</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-11">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-11"><input type="checkbox" id="chk-ex-11" data-id="ex-11"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>European Molecular Biology Laboratory</p><p>Europe's nucleotide sequence database. One of the three big ones.</p><p class="trick"><span>Remember</span>GenBank (USA), EMBL (Europe), DDBJ (Japan) are the big three.</p></div></div>
+</article><article class="qcard" data-id="ex-12" data-sec="ex" data-b="1 2" hidden>
+<div class="qtop"><div class="num">12</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span><span class="pill">P2 · 7157</span><span class="pill lime">Added</span></div></div>
+<p class="q">Expand: <b>DDBJ</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-12">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-12"><input type="checkbox" id="chk-ex-12" data-id="ex-12"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>DNA Data Bank of Japan</p><p>Japan's nucleotide sequence database. It shares data daily with GenBank and EMBL.</p><p class="trick"><span>Remember</span>Big three share the same data every day.</p></div></div>
+</article><article class="qcard" data-id="ex-13" data-sec="ex" data-b="1 2" hidden>
+<div class="qtop"><div class="num">13</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span><span class="pill">P2 · 7157</span><span class="pill lime">Added</span></div></div>
+<p class="q">Expand: <b>PAM</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-13">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-13"><input type="checkbox" id="chk-ex-13" data-id="ex-13"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Point Accepted Mutation</p><p>A unit of evolutionary change and a family of score tables for proteins.</p><p class="trick"><span>Remember</span>PAM = Point Accepted Mutation: only the mutations that survived.</p></div></div>
+</article><article class="qcard" data-id="ex-14" data-sec="ex" data-b="1 2" hidden>
+<div class="qtop"><div class="num">14</div><div class="qlabel"><span class="kind">Expand</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span><span class="pill">P2 · 7157</span><span class="pill lime">Added</span></div></div>
+<p class="q">Expand: <b>UPGMA</b></p>
+<p class="hint">Say the full form out loud first. Then say what it does.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-ex-14">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-ex-14"><input type="checkbox" id="chk-ex-14" data-id="ex-14"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Unweighted Pair Group Method with Arithmetic mean</p><p>A simple method to build a rooted tree from a distance table.</p><p class="trick"><span>Remember</span>UPGMA = joins the two closest, then averages. Repeat.</p></div></div>
+</article><article class="qcard" data-id="fill-1" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">01</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">______ is an example of a literature database.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-1">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-1"><input type="checkbox" id="chk-fill-1" data-id="fill-1"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>PubMed</p><p>Others: Google Scholar, PMC.</p><p class="trick"><span>Remember</span>PubMed = pub for papers. It holds paper summaries (from MEDLINE).</p></div></div>
+</article><article class="qcard" data-id="fill-2" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">02</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q small">______ is the predictive stem of bioinformatics. It uses mathematical modelling, simulation and data analysis to make predictive models of biological data.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-2">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-2"><input type="checkbox" id="chk-fill-2" data-id="fill-2"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Computational biology</p><p class="trick"><span>Remember</span>Bioinformatics handles the data. Computational biology predicts from it.</p></div></div>
+</article><article class="qcard" data-id="fill-3" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">03</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q small">A ______ is any maximal consecutive run of spaces in a single sequence in a given alignment.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-3">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-3"><input type="checkbox" id="chk-fill-3" data-id="fill-3"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Gap</p><p class="trick"><span>Remember</span>Gap = an empty seat in the row. Shown as a dash (–).</p></div></div>
+</article><article class="qcard" data-id="fill-4" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">04</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q small">A ______ is a group of organisms that includes a common ancestor and all of its descendants.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-4">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-4"><input type="checkbox" id="chk-fill-4" data-id="fill-4"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Clade (monophyletic group)</p><p class="trick"><span>Remember</span>Clade = grandpa plus all his children, grandchildren and so on.</p></div></div>
+</article><article class="qcard" data-id="fill-5" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">05</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q small">______ pioneered the use of computers to sequence proteins and nucleotides and created one of the first bioinformatics databases.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-5">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-5"><input type="checkbox" id="chk-fill-5" data-id="fill-5"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Margaret O. Dayhoff</p><p class="trick"><span>Remember</span>Dayhoff = mother of bioinformatics. She made the Atlas of Protein Sequence and Structure and the PAM matrices.</p></div></div>
+</article><article class="qcard" data-id="fill-6" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">06</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">______ is a manually curated plant peptide database.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-6">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-6"><input type="checkbox" id="chk-fill-6" data-id="fill-6"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>PlantPepDB</p><p class="trick"><span>Remember</span>Plant + Pep(tide) + DB. Curated by hand from papers and other databases.</p></div></div>
+</article><article class="qcard" data-id="fill-7" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">07</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">______ is the number of data falling within a class interval.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-7">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-7"><input type="checkbox" id="chk-fill-7" data-id="fill-7"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Frequency (class frequency)</p><p class="trick"><span>Remember</span>Frequency = head count in each class.</p></div></div>
+</article><article class="qcard" data-id="fill-8" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">08</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">When the correlation coefficient r = 0, it is said to be ______.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-8">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-8"><input type="checkbox" id="chk-fill-8" data-id="fill-8"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>No correlation (uncorrelated)</p><p class="trick"><span>Remember</span>r = 0 means the two variables do not move together in a straight line.</p></div></div>
+</article><article class="qcard" data-id="fill-9" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">09</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">The Student's t-values can theoretically range from ______ to ______.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-9">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-9"><input type="checkbox" id="chk-fill-9" data-id="fill-9"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>−∞ to +∞ (minus infinity to plus infinity)</p><p class="trick"><span>Remember</span>t can be any number, negative or positive. Its curve is a bell centred at 0.</p></div></div>
+</article><article class="qcard" data-id="fill-10" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">10</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Data collected by questionnaires and surveys are a type of ______.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-10">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-10"><input type="checkbox" id="chk-fill-10" data-id="fill-10"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Primary data</p><p class="trick"><span>Remember</span>You collect it first-hand yourself = primary.</p></div></div>
+</article><article class="qcard" data-id="fill-11" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">11</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">______ is an example of a nonparametric test.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-11">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-11"><input type="checkbox" id="chk-fill-11" data-id="fill-11"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Chi-square test</p><p class="trick"><span>Remember</span>Others: Mann–Whitney U, Wilcoxon, Kruskal–Wallis, sign test. They do not assume a normal curve.</p></div></div>
+</article><article class="qcard" data-id="fill-12" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">12</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q small">______ is the simplest and most frequently used method of diagrammatic representation of data.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-12">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-12"><input type="checkbox" id="chk-fill-12" data-id="fill-12"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Bar diagram (simple bar diagram)</p><p class="trick"><span>Remember</span>Bars of equal width. Height shows the value.</p></div></div>
+</article><article class="qcard" data-id="fill-13" data-sec="fill" data-b="1" hidden>
+<div class="qtop"><div class="num">13</div><div class="qlabel"><span class="kind">Fill in the blank</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Continuous variables are represented by ______.</p>
+<p class="hint">Take a breath. Say your answer out loud before checking.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-fill-13">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-fill-13"><input type="checkbox" id="chk-fill-13" data-id="fill-13"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p class='big'>Histogram</p><p class="trick"><span>Remember</span>Continuous data = bars touching = histogram. (A frequency polygon also works.)</p></div></div>
+</article><article class="qcard" data-id="tf-1" data-sec="tf" data-b="1" hidden>
+<div class="qtop"><div class="num">01</div><div class="qlabel"><span class="kind">True or false</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Sample must always be a true representative of the whole population.</p>
+<p class="hint">Decide true or false first, then think of the reason.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-tf-1">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-tf-1"><input type="checkbox" id="chk-tf-1" data-id="tf-1"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p><span class="tf yes">True</span> A good sample must represent the population. That is the aim of random sampling. In real life it can go wrong by chance (sampling error). Check the note in Doubts.</p><p class="trick"><span>Remember</span>Sample = a small spoon of soup that must taste like the whole pot.</p></div></div>
+</article><article class="qcard" data-id="tf-2" data-sec="tf" data-b="1" hidden>
+<div class="qtop"><div class="num">02</div><div class="qlabel"><span class="kind">True or false</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Type I error occurs when a statistical test rejects a true null hypothesis.</p>
+<p class="hint">Decide true or false first, then think of the reason.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-tf-2">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-tf-2"><input type="checkbox" id="chk-tf-2" data-id="tf-2"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p><span class="tf yes">True</span> Type I = false alarm. Its probability is α.</p></div></div>
+</article><article class="qcard" data-id="tf-3" data-sec="tf" data-b="1" hidden>
+<div class="qtop"><div class="num">03</div><div class="qlabel"><span class="kind">True or false</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Value of the t-test distribution ranges between 0 and 1.</p>
+<p class="hint">Decide true or false first, then think of the reason.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-tf-3">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-tf-3"><input type="checkbox" id="chk-tf-3" data-id="tf-3"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p><span class="tf no">False</span> t ranges from −∞ to +∞. A probability (p-value) is the one that lies between 0 and 1.</p><p class="trick"><span>Remember</span>0 to 1 is for probability, not for t.</p></div></div>
+</article><article class="qcard" data-id="tf-4" data-sec="tf" data-b="1" hidden>
+<div class="qtop"><div class="num">04</div><div class="qlabel"><span class="kind">True or false</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q small">The t-distribution approaches the normal distribution as the number of degrees of freedom decreases.</p>
+<p class="hint">Decide true or false first, then think of the reason.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-tf-4">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-tf-4"><input type="checkbox" id="chk-tf-4" data-id="tf-4"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p><span class="tf no">False</span> It approaches the normal curve as df increases. For df above about 30 they look almost the same.</p><p class="trick"><span>Remember</span>More samples = more df = closer to normal.</p></div></div>
+</article><article class="qcard" data-id="tf-5" data-sec="tf" data-b="1" hidden>
+<div class="qtop"><div class="num">05</div><div class="qlabel"><span class="kind">True or false</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Range is not a measure of central tendency.</p>
+<p class="hint">Decide true or false first, then think of the reason.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-tf-5">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-tf-5"><input type="checkbox" id="chk-tf-5" data-id="tf-5"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p><span class="tf yes">True</span> Range is a measure of dispersion (spread). Central tendency = mean, median, mode.</p></div></div>
+</article><article class="qcard" data-id="tf-6" data-sec="tf" data-b="1" hidden>
+<div class="qtop"><div class="num">06</div><div class="qlabel"><span class="kind">True or false</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Mean is the preferred measure of central tendency.</p>
+<p class="hint">Decide true or false first, then think of the reason.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-tf-6">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-tf-6"><input type="checkbox" id="chk-tf-6" data-id="tf-6"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p><span class="tf yes">True</span> It uses every value and suits symmetric data. If there are extreme values (outliers), the median is better.</p></div></div>
+</article><article class="qcard" data-id="def-1" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">01</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Define: <b>Median</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-1">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-1"><input type="checkbox" id="chk-def-1" data-id="def-1"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>The middle value when the data are arranged in order. Odd n: the ((n+1)/2)th value. Even n: the average of the two middle values.</p><p>Example: 3, 5, 8 → median 5. 3, 5, 8, 10 → (5 + 8)/2 = 6.5.</p><p class="trick"><span>Remember</span>Median = the median strip of a road, right in the middle.</p></div></div>
+</article><article class="qcard" data-id="def-2" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">02</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Define: <b>Standard deviation</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-2">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-2"><input type="checkbox" id="chk-def-2" data-id="def-2"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>The average distance of the values from the mean. It is the square root of the variance.</p><p>s = √[Σ(x − <span class="xb">x̄</span>)² / (n − 1)]. Small SD = values close to the mean. Large SD = values spread out.</p><p class="trick"><span>Remember</span>SD = how scattered the class is around the average marks.</p></div></div>
+</article><article class="qcard" data-id="def-3" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">03</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Define: <b>Coefficient of variation (C.V.)</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-3">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-3"><input type="checkbox" id="chk-def-3" data-id="def-3"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>SD written as a percentage of the mean. C.V. = (SD / mean) × 100.</p><p>It has no unit, so you can compare spread of two different data sets (say height in cm and weight in kg). Lower C.V. = more consistent.</p><p class="trick"><span>Remember</span>The paper wrote 'Variance'. The correct word is variation.</p></div></div>
+</article><article class="qcard" data-id="def-4" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">04</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Define: <b>Metabolomics</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-4">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-4"><input type="checkbox" id="chk-def-4" data-id="def-4"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>Study of all the small molecules (metabolites) such as sugars, amino acids and lipids in a cell or tissue at one time. It shows the chemical fingerprint of the cell.</p><p>Tools: NMR, mass spectrometry. Databases: HMDB, KEGG, MetaboLights.</p><p class="trick"><span>Remember</span>Genome = what can happen. Metabolome = what is happening now.</p></div></div>
+</article><article class="qcard" data-id="def-5" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">05</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Define: <b>Composite database</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-5">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-5"><input type="checkbox" id="chk-def-5" data-id="def-5"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>A database that joins data from several primary databases in one place and removes the duplicates.</p><p>Examples: UniProt (joins Swiss-Prot, TrEMBL, PIR), NR (non-redundant) database at NCBI.</p><p class="trick"><span>Remember</span>Composite = a mixed thali. Many dishes, one plate.</p></div></div>
+</article><article class="qcard" data-id="def-6" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">06</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Define: <b>Transcriptomics</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-6">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-6"><input type="checkbox" id="chk-def-6" data-id="def-6"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>Study of all the RNA (transcripts) made in a cell at a given time, called the transcriptome. It shows which genes are switched ON.</p><p>Tools: microarray, RNA-seq.</p><p class="trick"><span>Remember</span>Transcriptome = the list of genes that are talking right now.</p></div></div>
+</article><article class="qcard" data-id="def-7" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">07</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Define: <b>Gap penalty</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-7">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-7"><input type="checkbox" id="chk-def-7" data-id="def-7"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>A score taken away when a gap is put into an alignment. It stops the program from adding gaps everywhere.</p><p>Gap opening penalty = big (starting a gap). Gap extension penalty = small (each extra gap). This two-part system is called an affine gap penalty.</p><p class="trick"><span>Remember</span>Gap penalty = a fine for leaving a seat empty.</p></div></div>
+</article><article class="qcard" data-id="def-8" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">08</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Explain the symbol: <b>H₀</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-8">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-8"><input type="checkbox" id="chk-def-8" data-id="def-8"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>The null hypothesis. The starting assumption that there is no difference or no effect. A test tries to reject it.</p><p class="trick"><span>Remember</span>Null = nothing is happening.</p></div></div>
+</article><article class="qcard" data-id="def-9" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">09</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Explain the symbol: <b>S²</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-9">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-9"><input type="checkbox" id="chk-def-9" data-id="def-9"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>Sample variance. S² = Σ(x − <span class="xb">x̄</span>)² / (n − 1). Its square root is the standard deviation.</p></div></div>
+</article><article class="qcard" data-id="def-10" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">10</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Explain the symbol: <b>Σ</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-10">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-10"><input type="checkbox" id="chk-def-10" data-id="def-10"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>Sigma. It means 'add up all of these'. Σx = sum of all x values.</p></div></div>
+</article><article class="qcard" data-id="def-11" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">11</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Explain the symbol: <b>C.V.</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-11">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-11"><input type="checkbox" id="chk-def-11" data-id="def-11"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>Coefficient of variation = (SD / mean) × 100. Spread as a percentage of the mean.</p></div></div>
+</article><article class="qcard" data-id="def-12" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">12</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Explain the symbol: <b>α</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-12">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-12"><input type="checkbox" id="chk-def-12" data-id="def-12"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>Alpha, the level of significance. It is the chance of a Type I error that you accept. Usually 0.05 (5%) or 0.01 (1%).</p><p class="trick"><span>Remember</span>α = the risk of a false alarm you allow.</p></div></div>
+</article><article class="qcard" data-id="def-13" data-sec="def" data-b="2" hidden>
+<div class="qtop"><div class="num">13</div><div class="qlabel"><span class="kind">Definition</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Explain the symbol: <b>df</b></p>
+<p class="hint">Say it in one line, then check.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-def-13">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-def-13"><input type="checkbox" id="chk-def-13" data-id="def-13"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>Degrees of freedom. The number of values that are free to vary. One sample: n − 1. Two-sample t-test: n₁ + n₂ − 2. Chi-square table: (r − 1)(c − 1).</p><p class="trick"><span>Remember</span>df = free seats left after the rules fix some.</p></div></div>
+</article><article class="qcard" data-id="diff-1" data-sec="diff" data-b="1 2" hidden>
+<div class="qtop"><div class="num">01</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Differentiate: <b>Primary database and Secondary database</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-1">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-1"><input type="checkbox" id="chk-diff-1" data-id="diff-1"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Primary database</th><th>Secondary database</th></tr></thead><tbody><tr><td>Original data sent in by researchers (raw sequences, structures)</td><td>Made from primary data: cleaned, checked and annotated</td></tr><tr><td>Not checked much, may have errors and repeats</td><td>Curated by experts, more reliable and less repetition</td></tr><tr><td>Examples: GenBank, EMBL, DDBJ, PDB</td><td>Examples: Swiss-Prot, PROSITE, Pfam, SCOP, CATH</td></tr><tr><td>Holds sequences or structures</td><td>Holds motifs, families, patterns and summaries</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Primary = first-hand notes. Secondary = topper's summary notes.</p></div></div>
+</article><article class="qcard" data-id="diff-2" data-sec="diff" data-b="1" hidden>
+<div class="qtop"><div class="num">02</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Differentiate: <b>Global sequence alignment and Local sequence alignment</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-2">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-2"><input type="checkbox" id="chk-diff-2" data-id="diff-2"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Global alignment</th><th>Local alignment</th></tr></thead><tbody><tr><td>Aligns the full length of both sequences, end to end</td><td>Aligns only the best matching regions</td></tr><tr><td>Best for closely related sequences of similar length</td><td>Best for distant sequences or ones sharing only a domain</td></tr><tr><td>Algorithm: Needleman–Wunsch</td><td>Algorithm: Smith–Waterman</td></tr><tr><td>Tool: EMBOSS Needle</td><td>Tools: BLAST, EMBOSS Water</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Global = compare the whole photo. Local = compare only the matching face.</p></div></div>
+</article><article class="qcard" data-id="diff-3" data-sec="diff" data-b="1" hidden>
+<div class="qtop"><div class="num">03</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Differentiate: <b>Sequence identity and Sequence similarity</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-3">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-3"><input type="checkbox" id="chk-diff-3" data-id="diff-3"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Sequence identity</th><th>Sequence similarity</th></tr></thead><tbody><tr><td>Same residue at the same position</td><td>Same or chemically alike residue (for example L and I)</td></tr><tr><td>Counts exact matches only</td><td>Counts exact matches plus conservative swaps</td></tr><tr><td>% identity = identical / length × 100</td><td>% similarity = (identical + similar) / length × 100</td></tr><tr><td>Always the smaller number</td><td>Always equal or higher than identity</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Identity = twins. Similarity = cousins.</p></div></div>
+</article><article class="qcard" data-id="diff-4" data-sec="diff" data-b="1" hidden>
+<div class="qtop"><div class="num">04</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Differentiate: <b>Rooted and Unrooted phylogenetic trees</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-4">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-4"><input type="checkbox" id="chk-diff-4" data-id="diff-4"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Rooted tree</th><th>Unrooted tree</th></tr></thead><tbody><tr><td>Has a root = the common ancestor</td><td>No root, no ancestor shown</td></tr><tr><td>Shows the direction of evolution</td><td>Shows only how close the taxa are</td></tr><tr><td>Needs an outgroup or clock to place the root</td><td>Needs nothing extra</td></tr><tr><td>Number of trees for n taxa: (2n − 3)!!</td><td>Number of trees: (2n − 5)!!</td></tr><tr><td>Example: UPGMA gives rooted trees</td><td>Example: Neighbour Joining gives unrooted trees</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Rooted = family tree with great-grandpa on top. Unrooted = just a friendship map.</p></div></div>
+</article><article class="qcard" data-id="diff-5" data-sec="diff" data-b="2" hidden>
+<div class="qtop"><div class="num">05</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Differentiate: <b>Histogram and Pie chart</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-5">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-5"><input type="checkbox" id="chk-diff-5" data-id="diff-5"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Histogram</th><th>Pie chart</th></tr></thead><tbody><tr><td>Shows a frequency distribution of continuous data</td><td>Shows parts of a whole</td></tr><tr><td>Bars touch each other, width = class interval</td><td>Circle cut into slices, angle = value / total × 360°</td></tr><tr><td>Has X and Y axes</td><td>No axes</td></tr><tr><td>Example: heights of 50 plants</td><td>Example: share of land under wheat, rice, maize</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Histogram = Hills with no gaps. Pie = Pizza slices.</p></div></div>
+</article><article class="qcard" data-id="diff-6" data-sec="diff" data-b="2" hidden>
+<div class="qtop"><div class="num">06</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Differentiate: <b>Grouped and Ungrouped data</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-6">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-6"><input type="checkbox" id="chk-diff-6" data-id="diff-6"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Ungrouped data</th><th>Grouped data</th></tr></thead><tbody><tr><td>Every value listed one by one</td><td>Values put into class intervals with frequencies</td></tr><tr><td>Good for small data</td><td>Good for large data</td></tr><tr><td>Exact values are kept</td><td>Exact values are lost, class midpoint is used</td></tr><tr><td>Mean = Σx / n</td><td>Mean = Σfm / N</td></tr><tr><td>Example: 3, 5, 5, 7</td><td>Example: 3–5 → 2 values, 6–8 → 2 values</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Grouped = values packed in boxes.</p></div></div>
+</article><article class="qcard" data-id="diff-7" data-sec="diff" data-b="2" hidden>
+<div class="qtop"><div class="num">07</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Differentiate: <b>Null and Alternate hypothesis</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-7">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-7"><input type="checkbox" id="chk-diff-7" data-id="diff-7"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Null hypothesis (H₀)</th><th>Alternate hypothesis (H₁ or Hₐ)</th></tr></thead><tbody><tr><td>Says there is no difference or no effect</td><td>Says there is a difference or an effect</td></tr><tr><td>Written with =  (μ₁ = μ₂)</td><td>Written with ≠, &lt; or &gt;  (μ₁ ≠ μ₂)</td></tr><tr><td>The test tries to reject it</td><td>Accepted when H₀ is rejected</td></tr><tr><td>Example: fertilizer has no effect on yield</td><td>Example: fertilizer changes the yield</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Null = nothing is happening.</p></div></div>
+</article><article class="qcard" data-id="diff-8" data-sec="diff" data-b="2" hidden>
+<div class="qtop"><div class="num">08</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Differentiate: <b>Type I error and Type II error</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-8">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-8"><input type="checkbox" id="chk-diff-8" data-id="diff-8"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Type I error (α)</th><th>Type II error (β)</th></tr></thead><tbody><tr><td>Rejecting a true null hypothesis</td><td>Accepting a false null hypothesis</td></tr><tr><td>False positive, a false alarm</td><td>False negative, a missed case</td></tr><tr><td>Probability = α (0.05)</td><td>Probability = β. Power = 1 − β</td></tr><tr><td>Says a useless fertilizer works</td><td>Says a useful fertilizer does not work</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Type I = I see fire but there is none. Type II = there is fire but I missed it.</p></div></div>
+</article><article class="qcard" data-id="diff-9" data-sec="diff" data-b="2" hidden>
+<div class="qtop"><div class="num">09</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Differentiate: <b>Level of significance and Level of confidence</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-9">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-9"><input type="checkbox" id="chk-diff-9" data-id="diff-9"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Level of significance (α)</th><th>Level of confidence (1 − α)</th></tr></thead><tbody><tr><td>Chance of a Type I error that we accept</td><td>Chance that we are right in not making that error</td></tr><tr><td>Values: 0.05 or 0.01</td><td>Values: 95% or 99%</td></tr><tr><td>Size of the rejection region</td><td>Size of the acceptance region (confidence interval)</td></tr><tr><td>5% significance goes with ...</td><td>... 95% confidence</td></tr></tbody></table></div><p class="trick"><span>Remember</span>They always add up to 100%.</p></div></div>
+</article><article class="qcard" data-id="diff-10" data-sec="diff" data-b="2" hidden>
+<div class="qtop"><div class="num">10</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Differentiate: <b>Sequence similarity and Sequence homology</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-10">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-10"><input type="checkbox" id="chk-diff-10" data-id="diff-10"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Sequence similarity</th><th>Sequence homology</th></tr></thead><tbody><tr><td>A measured amount (for example 60% similar)</td><td>A yes or no statement</td></tr><tr><td>Based on how much the sequences match</td><td>Based on common ancestor</td></tr><tr><td>It is evidence</td><td>It is the conclusion drawn from that evidence</td></tr><tr><td>You can say '60% similar'</td><td>Never say '60% homologous'. Say 'homologous' or not</td></tr><tr><td>Kinds: identity and similarity</td><td>Kinds: orthologs and paralogs</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Similarity = how much they look alike. Homology = are they from one family, yes or no.</p></div></div>
+</article><article class="qcard" data-id="diff-11" data-sec="diff" data-b="2" hidden>
+<div class="qtop"><div class="num">11</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Differentiate: <b>Bit score and E-value</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-11">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-11"><input type="checkbox" id="chk-diff-11" data-id="diff-11"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Bit score</th><th>E-value</th></tr></thead><tbody><tr><td>Normalised score of an alignment</td><td>Number of hits expected by chance with that score</td></tr><tr><td>Higher is better</td><td>Lower is better (close to 0 is significant)</td></tr><tr><td>Does not depend on the database size</td><td>Depends on database size</td></tr><tr><td>Unit: bits</td><td>No unit, it is a count</td></tr><tr><td>E = m × n × 2^(−S′)</td><td>(m = query length, n = database size, S′ = bit score)</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Bit score up = good. E-value down = good.</p></div></div>
+</article><article class="qcard" data-id="diff-12" data-sec="diff" data-b="2" hidden>
+<div class="qtop"><div class="num">12</div><div class="qlabel"><span class="kind">Differentiate</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Differentiate: <b>Pairwise and Multiple sequence alignment</b></p>
+<p class="hint">Name three differences from memory, then compare.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-diff-12">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-diff-12"><input type="checkbox" id="chk-diff-12" data-id="diff-12"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Pairwise alignment</th><th>Multiple sequence alignment</th></tr></thead><tbody><tr><td>Compares 2 sequences</td><td>Compares 3 or more sequences</td></tr><tr><td>Exact methods: dynamic programming</td><td>Heuristic methods: progressive (ClustalW, Clustal Omega, MUSCLE, T-Coffee)</td></tr><tr><td>Tools: BLAST, EMBOSS Needle and Water</td><td>Tools: Clustal Omega, MUSCLE, MAFFT</td></tr><tr><td>Used to find similarity and homologs</td><td>Used to find conserved regions and motifs, and to build trees</td></tr><tr><td>Fast and simple</td><td>Slow, because the work grows very fast with more sequences</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Pairwise = a pair of shoes. Multiple = the whole shoe rack.</p></div></div>
+</article><article class="qcard" data-id="sn-1" data-sec="sn" data-b="1" hidden>
+<div class="qtop"><div class="num">01</div><div class="qlabel"><span class="kind">Short note</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Short note: <b>Concept of sequence alignment</b></p>
+<p class="hint">Recall the headings in your head, then peek.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-sn-1">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-sn-1"><input type="checkbox" id="chk-sn-1" data-id="sn-1"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li>Writing two or more DNA, RNA or protein sequences one under the other to find the places that match.</li><li>Three kinds of columns: <b>match</b>, <b>mismatch</b> and <b>gap</b> (insertion or deletion).</li><li>Why: matching sequences often have the same function, same structure or a common ancestor.</li><li>Types: <b>pairwise</b> or <b>multiple</b>; <b>global</b> or <b>local</b>.</li><li>Methods: dot matrix, dynamic programming (Needleman–Wunsch, Smith–Waterman) and word methods (BLAST, FASTA).</li><li>Score = match points − mismatch penalty − gap penalty.</li></ul><pre class="mono">Seq1  A T G C – A T
+Seq2  A T G G T A T
+      | | |   | | |</pre><p>5 matches, 1 mismatch, 1 gap. Identity = 5/7 × 100 = 71%.</p><p class="trick"><span>Remember</span>Alignment = lining up two lists of names to see which ones match.</p></div></div>
+</article><article class="qcard" data-id="sn-2" data-sec="sn" data-b="1" hidden>
+<div class="qtop"><div class="num">02</div><div class="qlabel"><span class="kind">Short note</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Short note: <b>Applications of bioinformatics in crop improvement</b></p>
+<p class="hint">Recall the headings in your head, then peek.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-sn-2">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-sn-2"><input type="checkbox" id="chk-sn-2" data-id="sn-2"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li><b>Genome sequencing</b> of crops such as rice, wheat and maize to list all genes.</li><li><b>Finding useful genes</b> for yield, disease resistance, drought and salt tolerance (QTL mapping, GWAS).</li><li><b>Marker-assisted selection</b>: SSR and SNP markers help pick good plants early.</li><li><b>Comparative genomics</b>: a gene found in Arabidopsis helps find the same gene in a crop.</li><li><b>Transcriptomics and proteomics</b> show which genes switch on during stress.</li><li><b>Genome editing</b>: CRISPR targets are designed using sequence tools.</li><li>Databases: Gramene, TAIR, Phytozome, MaizeGDB.</li></ul><p class="trick"><span>Remember</span>Computer finds the gene first. Breeder saves years of field trials.</p></div></div>
+</article><article class="qcard" data-id="sn-3" data-sec="sn" data-b="1" hidden>
+<div class="qtop"><div class="num">03</div><div class="qlabel"><span class="kind">Short note</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Short note: <b>PubChem database</b></p>
+<p class="hint">Recall the headings in your head, then peek.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-sn-3">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-sn-3"><input type="checkbox" id="chk-sn-3" data-id="sn-3"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li>A free NCBI (NIH) database of small chemical molecules and what they do in living things.</li><li>Three linked parts: <b>Substance</b> (what depositors send), <b>Compound</b> (unique structures) and <b>BioAssay</b> (test results).</li><li>Gives structure, formula, molecular weight, synonyms, safety and toxicity, and bioactivity.</li><li>Search by name, formula or by drawing a structure.</li><li>Uses: drug discovery, finding pesticides and agrochemicals, chemical safety checks.</li></ul><p class="trick"><span>Remember</span>PubChem = Pub(lic) Chem(ical) library.</p></div></div>
+</article><article class="qcard" data-id="sn-4" data-sec="sn" data-b="1" hidden>
+<div class="qtop"><div class="num">04</div><div class="qlabel"><span class="kind">Short note</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Short note: <b>Quartile deviation</b></p>
+<p class="hint">Recall the headings in your head, then peek.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-sn-4">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-sn-4"><input type="checkbox" id="chk-sn-4" data-id="sn-4"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li>Also called the semi-interquartile range. QD = (Q₃ − Q₁) / 2.</li><li>Q₁ = 25% mark and Q₃ = 75% mark of the sorted data. It uses the middle 50% of data.</li><li>Coefficient of QD = (Q₃ − Q₁) / (Q₃ + Q₁). It has no unit, so you can compare data sets.</li><li><b>Good:</b> not hurt by extreme values. <b>Bad:</b> ignores the lowest 25% and highest 25%.</li></ul><p>Example: 5, 7, 9, 11, 13, 15, 17 → Q₁ = 2nd value = 7, Q₃ = 6th value = 15. QD = (15 − 7)/2 = 4. Coefficient = 8/22 = 0.36.</p><p class="trick"><span>Remember</span>QD = how wide the middle half of the class is.</p></div></div>
+</article><article class="qcard" data-id="sn-5" data-sec="sn" data-b="1 2" hidden>
+<div class="qtop"><div class="num">05</div><div class="qlabel"><span class="kind">Short note</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Short note: <b>Chi-square (χ²) test</b></p>
+<p class="hint">Recall the headings in your head, then peek.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-sn-5">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-sn-5"><input type="checkbox" id="chk-sn-5" data-id="sn-5"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li>A <b>nonparametric</b> test that checks if observed counts differ from expected counts.</li><li><b>Formula:</b> χ² = Σ (O − E)² / E. O = observed, E = expected.</li><li><b>H₀:</b> no difference between observed and expected (or the two traits are independent). <b>H₁:</b> there is a difference.</li><li><b>df:</b> goodness of fit = (number of classes − 1). Contingency table = (rows − 1)(columns − 1). Expected for a cell = row total × column total / grand total.</li><li><b>Decision:</b> if calculated χ² is more than the table value at 5%, reject H₀.</li><li><b>Uses:</b> Mendel's ratios (3:1, 9:3:3:1), linkage, association of two traits.</li><li><b>Conditions:</b> use counts, not percentages. Each expected value should be 5 or more.</li></ul><p>Worked example is in the Numericals tab (3:1 ratio, χ² = 1.33, accept H₀).</p><p class="trick"><span>Remember</span>Chi-square = how far reality is from the plan, squared and averaged.</p></div></div>
+</article><article class="qcard" data-id="sn-6" data-sec="sn" data-b="1" hidden>
+<div class="qtop"><div class="num">06</div><div class="qlabel"><span class="kind">Short note</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Short note: <b>Spearman's coefficient of correlation</b></p>
+<p class="hint">Recall the headings in your head, then peek.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-sn-6">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-sn-6"><input type="checkbox" id="chk-sn-6" data-id="sn-6"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li>Also called rank correlation (ρ or r<sub>s</sub>). It measures how two <b>ranked</b> variables move together.</li><li><b>Formula:</b> ρ = 1 − 6Σd² / [n(n² − 1)]. d = difference between the two ranks.</li><li>Value from −1 to +1. +1 = same order, −1 = opposite order, 0 = no link.</li><li>Used for ranks or ordinal data, small samples, or data that is not normal.</li><li>Ties: give each tied value the average of their ranks.</li></ul><p>Worked example is in the Numericals tab (ρ = 0.8).</p><p class="trick"><span>Remember</span>Spearman = Same ranking? Say yes: +1.</p></div></div>
+</article><article class="qcard" data-id="sn-7" data-sec="sn" data-b="2" hidden>
+<div class="qtop"><div class="num">07</div><div class="qlabel"><span class="kind">Short note</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Short note: <b>Z test</b></p>
+<p class="hint">Recall the headings in your head, then peek.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-sn-7">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-sn-7"><input type="checkbox" id="chk-sn-7" data-id="sn-7"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li>Compares a sample mean with a known population mean (or two sample means) using the normal curve.</li><li>Use when n is more than 30, or the population SD (σ) is known.</li><li><b>One sample:</b> Z = (<span class="xb">x̄</span> − μ) / (σ / √n).</li><li><b>Two samples:</b> Z = (<span class="xb">x̄</span>₁ − <span class="xb">x̄</span>₂) / √(σ₁²/n₁ + σ₂²/n₂).</li><li>Critical values: 1.96 (5%, two-tailed) and 2.58 (1%, two-tailed). If |Z| is bigger, reject H₀.</li></ul><p>Example: 40 plants, mean height 52 cm. Population mean 50 cm, σ = 6. Z = (52 − 50)/(6/√40) = 2.11. This is more than 1.96, so the difference is significant.</p><p class="trick"><span>Remember</span>Z for big samples. t for small samples.</p></div></div>
+</article><article class="qcard" data-id="sn-8" data-sec="sn" data-b="2" hidden>
+<div class="qtop"><div class="num">08</div><div class="qlabel"><span class="kind">Short note</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Short note: <b>Role of biostatistics in biological sciences</b></p>
+<p class="hint">Recall the headings in your head, then peek.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-sn-8">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-sn-8"><input type="checkbox" id="chk-sn-8" data-id="sn-8"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li><b>Plan experiments:</b> choose sample size and design, avoid bias.</li><li><b>Summarise data:</b> mean, median, SD, tables and graphs.</li><li><b>Compare groups:</b> t-test, Z test, ANOVA, chi-square.</li><li><b>Find relationships:</b> correlation and regression (dose and growth).</li><li><b>Test ideas:</b> hypothesis tests tell us if a result is real or just chance.</li><li>Used in agriculture field trials, genetics, ecology, medicine and drug testing.</li></ul><p class="trick"><span>Remember</span>Biostatistics = the honest judge that tells chance from real effect.</p></div></div>
+</article><article class="qcard" data-id="sn-9" data-sec="sn" data-b="2" hidden>
+<div class="qtop"><div class="num">09</div><div class="qlabel"><span class="kind">Short note</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Short note: <b>Protein Data Bank (PDB)</b></p>
+<p class="hint">Recall the headings in your head, then peek.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-sn-9">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-sn-9"><input type="checkbox" id="chk-sn-9" data-id="sn-9"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li>World's main store of <b>3D structures</b> of proteins, nucleic acids and their complexes.</li><li>Started in 1971 at Brookhaven National Laboratory. Now run by wwPDB (RCSB PDB, PDBe, PDBj, BMRB).</li><li>Structures come from X-ray crystallography, NMR and cryo-electron microscopy.</li><li>Every entry has a 4-character ID, for example 1TUP. File types: .pdb and .cif.</li><li>View with Jmol, PyMOL or Mol*.</li><li>Uses: drug design, homology modelling, studying how proteins work.</li></ul><p class="trick"><span>Remember</span>PDB = the photo album of proteins.</p></div></div>
+</article><article class="qcard" data-id="sn-10" data-sec="sn" data-b="2" hidden>
+<div class="qtop"><div class="num">10</div><div class="qlabel"><span class="kind">Short note</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Short note: <b>Proteomics</b></p>
+<p class="hint">Recall the headings in your head, then peek.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-sn-10">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-sn-10"><input type="checkbox" id="chk-sn-10" data-id="sn-10"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li>Large-scale study of all the proteins (the <b>proteome</b>) of a cell or tissue: amounts, structure, changes and partners.</li><li>The word was coined by Marc Wilkins in 1994.</li><li>Types: expression proteomics, structural proteomics and functional proteomics.</li><li>Techniques: 2D-PAGE, mass spectrometry (MALDI-TOF, LC-MS/MS), protein microarrays, yeast two-hybrid.</li><li>Databases: UniProt, PDB.</li><li>Uses: finding disease markers, plant stress response, drug targets.</li></ul><p class="trick"><span>Remember</span>Genome stays the same. Proteome changes with the situation.</p></div></div>
+</article><article class="qcard" data-id="lg-1" data-sec="lg" data-b="1" hidden>
+<div class="qtop"><div class="num">01</div><div class="qlabel"><span class="kind">Long question</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q small">What is molecular phylogeny? Explain any two methods of constructing phylogenetic trees and give key differences between them. (2 + 4 + 4)</p>
+<p class="hint">Outline four points before you reveal.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-lg-1">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-lg-1"><input type="checkbox" id="chk-lg-1" data-id="lg-1"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li><b>Molecular phylogeny:</b> finding the evolutionary relationships of organisms by comparing their DNA, RNA or protein sequences. The result is drawn as a phylogenetic tree.</li><li><b>Steps:</b> collect sequences → align them (MSA) → build the tree → test it by bootstrapping.</li><li><b>Method 1: UPGMA (distance method).</b> Make a table of distances between every pair. Join the two closest taxa. Replace them with a group and average the distances. Repeat until one group is left. It assumes a constant rate of change (molecular clock) and gives a <b>rooted</b> tree. Neighbour Joining is a similar method that gives an unrooted tree and does not need a clock.</li><li><b>Method 2: Maximum parsimony (character method).</b> Looks at each site of the alignment. It picks the tree that needs the <b>fewest changes</b> (Occam's razor). Maximum likelihood is another character method.</li></ul><pre class="mono">d(A,B) = 4, d(A,C) = 8, d(B,C) = 8
+Join A and B at height 4/2 = 2
+d(AB, C) = (8 + 8)/2 = 8 → C joins at height 4</pre><div class="tw"><table><thead><tr><th>Distance methods (UPGMA, NJ)</th><th>Character methods (Parsimony, ML)</th></tr></thead><tbody><tr><td>Use a table of pairwise distances</td><td>Use each site (column) of the alignment</td></tr><tr><td>Fast, good for many sequences</td><td>Slow, good for few sequences</td></tr><tr><td>Gives one tree</td><td>Compares many trees and picks the best</td></tr><tr><td>Some information is lost when sites become distances</td><td>All site information is used</td></tr><tr><td>Examples: UPGMA, Neighbour Joining</td><td>Examples: Maximum parsimony, Maximum likelihood</td></tr></tbody></table></div><p class="trick"><span>Remember</span>Distance = measure first, then join. Character = check each letter, find the cheapest tree.</p></div></div>
+</article><article class="qcard" data-id="lg-2" data-sec="lg" data-b="1" hidden>
+<div class="qtop"><div class="num">02</div><div class="qlabel"><span class="kind">Long question</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q">Define measures of dispersion. (Q4, first 2 marks)</p>
+<p class="hint">Outline four points before you reveal.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-lg-2">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-lg-2"><input type="checkbox" id="chk-lg-2" data-id="lg-2"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li>Measures of dispersion tell <b>how spread out</b> the values are around the centre. Two data sets can have the same mean but a different spread.</li><li><b>Absolute measures</b> (have units): range, quartile deviation, mean deviation, variance, standard deviation.</li><li><b>Relative measures</b> (no unit): coefficient of range, coefficient of QD, coefficient of variation.</li><li>Small dispersion = values are close and consistent. Large dispersion = values are scattered.</li><li>The calculation part of this question is in the Numericals tab.</li></ul><p class="trick"><span>Remember</span>Mean tells where the crowd stands. Dispersion tells how widely it is spread.</p></div></div>
+</article><article class="qcard" data-id="lg-3" data-sec="lg" data-b="2" hidden>
+<div class="qtop"><div class="num">03</div><div class="qlabel"><span class="kind">Long question</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q small">What is standard deviation? Discuss its formula and the significance of calculating it. (4 + 4)</p>
+<p class="hint">Outline four points before you reveal.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-lg-3">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-lg-3"><input type="checkbox" id="chk-lg-3" data-id="lg-3"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li><b>Meaning:</b> the average distance of values from the mean. Karl Pearson named it in 1893.</li><li><b>Formula (sample):</b> s = √[Σ(x − <span class="xb">x̄</span>)² / (n − 1)]. For a whole population: σ = √[Σ(x − μ)² / N]. For grouped data: σ = h × √[Σfd²/N − (Σfd/N)²].</li><li><b>Steps:</b> find the mean → find each x − <span class="xb">x̄</span> → square → add → divide by (n − 1) → take the square root.</li><li><b>Significance:</b></li><li>Shows how consistent the data are. A small SD means a reliable mean.</li><li>Compare two data sets (through C.V. = SD / mean × 100).</li><li>Basis for standard error, t-test, ANOVA and confidence intervals.</li><li>In a normal curve, mean ± 1 SD covers 68%, ± 2 SD covers 95%, ± 3 SD covers 99.7% of values.</li><li>Helps spot outliers and control quality.</li></ul><p class="trick"><span>Remember</span>SD = the average distance everyone stands from the mean.</p></div></div>
+</article><article class="qcard" data-id="lg-4" data-sec="lg" data-b="2" hidden>
+<div class="qtop"><div class="num">04</div><div class="qlabel"><span class="kind">Long question</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Discuss the dynamic programming method of pairwise sequence alignment.</p>
+<p class="hint">Outline four points before you reveal.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-lg-4">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-lg-4"><input type="checkbox" id="chk-lg-4" data-id="lg-4"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li><b>Idea:</b> break one big alignment problem into small ones. Solve each once and write the answer in a table. No work is repeated.</li><li><b>Needleman–Wunsch (1970), global alignment:</b></li><li>1. Draw a table with one sequence down the side and the other across the top. Add a first row and column for gaps.</li><li>2. Fill the first row and column with 0, −d, −2d ... (d = gap penalty).</li><li>3. Fill each cell with the best of three: <b>diagonal</b> F(i−1, j−1) + s(match or mismatch), <b>up</b> F(i−1, j) − d, <b>left</b> F(i, j−1) − d.</li><li>4. <b>Traceback</b> from the bottom-right cell to the top-left cell to read the alignment.</li><li><b>Smith–Waterman (1981), local alignment:</b> same table, but a cell is never below 0 (F = max of 0 and the three choices). Traceback starts at the highest cell and stops at 0.</li></ul><p>Example: GAT and GT. Match +1, mismatch −1, gap −1.</p><div class="tw"><table><thead><tr><th></th><th>–</th><th>G</th><th>T</th></tr></thead><tbody><tr><td>–</td><td>0</td><td>−1</td><td>−2</td></tr><tr><td>G</td><td>−1</td><td>1</td><td>0</td></tr><tr><td>A</td><td>−2</td><td>0</td><td>0</td></tr><tr><td>T</td><td>−3</td><td>−1</td><td>1</td></tr></tbody></table></div><pre class="mono">G A T
+G – T</pre><p>Score = +1 − 1 + 1 = 1.</p><p class="trick"><span>Remember</span>Fill the table, then walk back from the corner. Diagonal = match, up or left = gap.</p></div></div>
+</article><article class="qcard" data-id="lg-5" data-sec="lg" data-b="2" hidden>
+<div class="qtop"><div class="num">05</div><div class="qlabel"><span class="kind">Long question</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Discuss PAM and BLOSUM scoring matrices.</p>
+<p class="hint">Outline four points before you reveal.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-lg-5">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-lg-5"><input type="checkbox" id="chk-lg-5" data-id="lg-5"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li>A <b>scoring matrix</b> is a 20 × 20 table that gives a score for swapping one amino acid for another. Likely swaps get a positive score, unlikely swaps a negative score.</li><li>Scores are log-odds: log of (observed swap frequency / frequency expected by chance).</li></ul><div class="tw"><table><thead><tr><th>PAM</th><th>BLOSUM</th></tr></thead><tbody><tr><td>Point Accepted Mutation. Margaret Dayhoff, 1978</td><td>BLOcks SUbstitution Matrix. Henikoff and Henikoff, 1992</td></tr><tr><td>Made from global alignments of very close proteins (at least 85% identical)</td><td>Made from local alignments of conserved blocks (BLOCKS database)</td></tr><tr><td>1 PAM = 1 accepted mutation per 100 amino acids</td><td>Number = % identity used to group the sequences (BLOSUM62 = 62%)</td></tr><tr><td>Higher PAM (PAM250) is made by multiplying PAM1 again and again. Used for distant proteins</td><td>Lower number (BLOSUM45) is for distant proteins. Higher number (BLOSUM80) for close ones</td></tr><tr><td>Based on an evolutionary model</td><td>Based on observed real data</td></tr><tr><td>Not the default</td><td>BLOSUM62 is the default in BLAST</td></tr></tbody></table></div><p class="trick"><span>Remember</span>PAM goes UP for far relatives. BLOSUM goes DOWN for far relatives.</p></div></div>
+</article><article class="qcard" data-id="lg-6" data-sec="lg" data-b="2" hidden>
+<div class="qtop"><div class="num">06</div><div class="qlabel"><span class="kind">Long question</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">Discuss the role of bioinformatics in various branches of biology. (6)</p>
+<p class="hint">Outline four points before you reveal.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-lg-6">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-lg-6"><input type="checkbox" id="chk-lg-6" data-id="lg-6"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li><b>Genomics:</b> assembling genomes, finding and naming genes.</li><li><b>Proteomics:</b> predicting protein structure and function, comparing proteins.</li><li><b>Transcriptomics and metabolomics:</b> analysing gene expression and metabolites.</li><li><b>Evolution:</b> building phylogenetic trees from sequences.</li><li><b>Medicine:</b> finding disease genes (OMIM), personalised medicine.</li><li><b>Drug discovery:</b> finding drug targets and docking molecules into them.</li><li><b>Agriculture:</b> crop improvement, stress and disease resistance genes.</li><li><b>Microbiology:</b> pathogen genomes and antibiotic resistance.</li><li><b>Ecology and taxonomy:</b> DNA barcoding to identify species.</li><li><b>Biotechnology:</b> designing primers, cloning strategies and CRISPR targets.</li></ul><p class="trick"><span>Remember</span>Wherever biology makes data, bioinformatics reads it.</p></div></div>
+</article><article class="qcard" data-id="lg-7" data-sec="lg" data-b="2" hidden>
+<div class="qtop"><div class="num">07</div><div class="qlabel"><span class="kind">Long question</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q">What is BLAST? Discuss the different types of standard BLAST. (6 + 6)</p>
+<p class="hint">Outline four points before you reveal.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-lg-7">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-lg-7"><input type="checkbox" id="chk-lg-7" data-id="lg-7"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><ul><li><b>BLAST</b> = Basic Local Alignment Search Tool. Made by Altschul et al. in 1990 at NCBI. It compares your <b>query</b> sequence against a database and lists the similar sequences.</li><li>It is a <b>heuristic</b> method: much faster than full dynamic programming and nearly as good.</li><li><b>How it works:</b> (1) cut the query into short words (3 letters for protein, 11 for DNA); (2) find these words in the database; (3) extend each hit both ways into a high-scoring segment pair (HSP); (4) give a bit score and an E-value.</li><li><b>Output to read:</b> query cover, % identity, bit score and E-value. Low E-value = real match.</li></ul><div class="tw"><table><thead><tr><th>Program</th><th>Query</th><th>Database</th><th>Used for</th></tr></thead><tbody><tr><td><b>blastn</b></td><td>Nucleotide</td><td>Nucleotide</td><td>Finding a DNA match, species ID</td></tr><tr><td><b>blastp</b></td><td>Protein</td><td>Protein</td><td>Finding similar proteins</td></tr><tr><td><b>blastx</b></td><td>Nucleotide, translated in 6 frames</td><td>Protein</td><td>Finding which protein an unknown DNA may code for</td></tr><tr><td><b>tblastn</b></td><td>Protein</td><td>Nucleotide, translated in 6 frames</td><td>Finding a gene for a known protein in unannotated DNA</td></tr><tr><td><b>tblastx</b></td><td>Nucleotide, translated</td><td>Nucleotide, translated</td><td>Distant DNA comparisons (slowest)</td></tr></tbody></table></div><p>Also: PSI-BLAST (finds distant proteins), megablast (very similar DNA).</p><p class="trick"><span>Remember</span>The letter after 'blast' means the query is translated (blastx). A 't' in front means the database is translated.</p></div></div>
+</article><article class="qcard" data-id="num-1" data-sec="num" data-b="1" hidden>
+<div class="qtop"><div class="num">01</div><div class="qlabel"><span class="kind">Numerical</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span></div></div>
+<p class="q small">Ten Ipomoea samples were tested for nitrogen (%): 3.52, 3.54, 3.34, 3.58, 3.46, 3.39, 3.59, 3.62, 3.57, 3.49. Find the standard deviation and standard error, and interpret. (2 + 6 + 2)</p>
+<p class="hint">Try the sum on paper first. Then open the working.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-num-1">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-num-1"><input type="checkbox" id="chk-num-1" data-id="num-1"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p><b>Step 1: mean.</b> <span class="xb">x̄</span> = Σx / n = 35.10 / 10 = <b>3.51</b></p><div class="tw"><table><thead><tr><th>Sample</th><th>x (%)</th><th>x − <span class="xb">x̄</span></th><th>(x − <span class="xb">x̄</span>)²</th></tr></thead><tbody><tr><td>1</td><td>3.52</td><td>+0.01</td><td>0.0001</td></tr><tr><td>2</td><td>3.54</td><td>+0.03</td><td>0.0009</td></tr><tr><td>3</td><td>3.34</td><td>-0.17</td><td>0.0289</td></tr><tr><td>4</td><td>3.58</td><td>+0.07</td><td>0.0049</td></tr><tr><td>5</td><td>3.46</td><td>-0.05</td><td>0.0025</td></tr><tr><td>6</td><td>3.39</td><td>-0.12</td><td>0.0144</td></tr><tr><td>7</td><td>3.59</td><td>+0.08</td><td>0.0064</td></tr><tr><td>8</td><td>3.62</td><td>+0.11</td><td>0.0121</td></tr><tr><td>9</td><td>3.57</td><td>+0.06</td><td>0.0036</td></tr><tr><td>10</td><td>3.49</td><td>-0.02</td><td>0.0004</td></tr><tr><td><b>Total</b></td><td><b>35.10</b></td><td><b>0.00</b></td><td><b>0.0742</b></td></tr></tbody></table></div><ul><li><b>Variance</b> s² = 0.0742 / (10 − 1) = 0.00824</li><li><b>Standard deviation</b> s = √0.00824 = <b>0.091 %</b></li><li><b>Standard error</b> SE = s / √n = 0.0908 / √10 = 0.0908 / 3.162 = <b>0.029 %</b></li><li>C.V. = 0.0908 / 3.51 × 100 = 2.6%</li></ul><p><b>Interpretation (2 marks):</b> The SD (0.09) is very small compared with the mean (3.51). C.V. is only 2.6%, so the ten samples are close to each other and the data are consistent. The SE (0.03) is tiny, so the sample mean is a reliable estimate of the true nitrogen content. Report it as <b>3.51 ± 0.03 %</b>. The 95% confidence interval is 3.51 ± 2.262 × 0.029 = 3.45 to 3.58 %.</p><p class="trick"><span>Remember</span>Always check: the deviations must add up to 0. Here they do.</p></div></div>
+</article><article class="qcard" data-id="num-2" data-sec="num" data-b="2" hidden>
+<div class="qtop"><div class="num">02</div><div class="qlabel"><span class="kind">Numerical</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q small">Ovary weight of 50 fishes is given in class intervals (3–3.9: 6, 4–4.9: 13, 5–5.9: 11, 6–6.9: 8, 7–7.9: 12). Calculate the mean and standard deviation. (8)</p>
+<p class="hint">Try the sum on paper first. Then open the working.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-num-2">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-num-2"><input type="checkbox" id="chk-num-2" data-id="num-2"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>Use the step-deviation method. Midpoint m = (lower + upper) / 2. Take assumed mean A = 5.45 and class width h = 1. d = (m − A) / h.</p><div class="tw"><table><thead><tr><th>Class</th><th>f</th><th>m</th><th>d</th><th>fd</th><th>fd²</th></tr></thead><tbody><tr><td>3–3.9</td><td>6</td><td>3.45</td><td>−2</td><td>−12</td><td>24</td></tr><tr><td>4–4.9</td><td>13</td><td>4.45</td><td>−1</td><td>−13</td><td>13</td></tr><tr><td>5–5.9</td><td>11</td><td>5.45</td><td>0</td><td>0</td><td>0</td></tr><tr><td>6–6.9</td><td>8</td><td>6.45</td><td>1</td><td>8</td><td>8</td></tr><tr><td>7–7.9</td><td>12</td><td>7.45</td><td>2</td><td>24</td><td>48</td></tr><tr><td><b>Total</b></td><td><b>50</b></td><td></td><td></td><td><b>7</b></td><td><b>93</b></td></tr></tbody></table></div><ul><li><b>Mean</b> = A + (Σfd / N) × h = 5.45 + (7 / 50) × 1 = <b>5.59</b></li><li><b>SD</b> = h × √[Σfd²/N − (Σfd/N)²] = √[93/50 − (7/50)²] = √(1.86 − 0.0196) = √1.8404 = <b>1.36</b></li></ul><p>So mean ovary weight = 5.59 and SD = 1.36. (If your teacher divides by N − 1, SD = 1.37.)</p><p class="trick"><span>Remember</span>Step-deviation: shrink the numbers, calculate, then scale back with h.</p></div></div>
+</article><article class="qcard" data-id="num-3" data-sec="num" data-b="2" hidden>
+<div class="qtop"><div class="num">03</div><div class="qlabel"><span class="kind">Numerical</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P2 · 7157</span></div></div>
+<p class="q small">Fish weights (g) from two ponds. Pond A: 22, 26, 22, 24, 23, 20, 22, 25, 23, 24. Pond B: 13, 14, 13, 12, 11, 12, 10, 12, 11, 14. Conduct a t-test and say if the weights differ. (4 + 8)</p>
+<p class="hint">Try the sum on paper first. Then open the working.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-num-3">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-num-3"><input type="checkbox" id="chk-num-3" data-id="num-3"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p><b>Part 1 (4 marks): the test.</b> The two-sample t-test checks if two sample means differ more than chance allows. It is used for small samples (n &lt; 30).</p><ul><li>H₀: μ<sub>A</sub> = μ<sub>B</sub> (no difference in weight). H₁: μ<sub>A</sub> ≠ μ<sub>B</sub>. Level α = 0.05, two-tailed.</li><li>Formula: t = (<span class="xb">x̄</span>₁ − <span class="xb">x̄</span>₂) / [s<sub>p</sub> √(1/n₁ + 1/n₂)], where s<sub>p</sub>² = (SS₁ + SS₂) / (n₁ + n₂ − 2) and df = n₁ + n₂ − 2.</li></ul><p><b>Part 2 (8 marks): the calculation.</b> <span class="xb">x̄</span><sub>A</sub> = 231/10 = 23.1 and <span class="xb">x̄</span><sub>B</sub> = 122/10 = 12.2.</p><div class="tw"><table><thead><tr><th>Pond A, x</th><th>(x − 23.1)²</th><th>Pond B, x</th><th>(x − 12.2)²</th></tr></thead><tbody><tr><td>22</td><td>1.21</td><td>13</td><td>0.64</td></tr><tr><td>26</td><td>8.41</td><td>14</td><td>3.24</td></tr><tr><td>22</td><td>1.21</td><td>13</td><td>0.64</td></tr><tr><td>24</td><td>0.81</td><td>12</td><td>0.04</td></tr><tr><td>23</td><td>0.01</td><td>11</td><td>1.44</td></tr><tr><td>20</td><td>9.61</td><td>12</td><td>0.04</td></tr><tr><td>22</td><td>1.21</td><td>10</td><td>4.84</td></tr><tr><td>25</td><td>3.61</td><td>12</td><td>0.04</td></tr><tr><td>23</td><td>0.01</td><td>11</td><td>1.44</td></tr><tr><td>24</td><td>0.81</td><td>14</td><td>3.24</td></tr><tr><td><b>231</b></td><td><b>26.90</b></td><td><b>122</b></td><td><b>15.60</b></td></tr></tbody></table></div><ul><li>s<sub>p</sub>² = (26.9 + 15.6) / 18 = 42.5 / 18 = 2.361</li><li>SE of difference = √[2.361 × (1/10 + 1/10)] = √0.4722 = 0.687</li><li>t = (23.1 − 12.2) / 0.687 = 10.9 / 0.687 = <b>15.86</b></li><li>df = 10 + 10 − 2 = 18. Table value at 5% (two-tailed) = <b>2.101</b>.</li></ul><p><b>Conclusion:</b> calculated t (15.86) is far more than the table value (2.101), so we <b>reject H₀</b>. The body weights of fish from the two ponds are significantly different. Pond A fish are heavier (23.1 g against 12.2 g). It is also significant at 1% (table value 2.878).</p><p class="trick"><span>Remember</span>Big t, small table value → reject H₀. Say it in one line at the end.</p></div></div>
+</article><article class="qcard" data-id="num-4" data-sec="num" data-b="1 2" hidden>
+<div class="qtop"><div class="num">04</div><div class="qlabel"><span class="kind">Numerical</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span><span class="pill">P2 · 7157</span><span class="pill lime">Added</span></div></div>
+<p class="q small">Chi-square example: a cross gives 70 tall and 30 dwarf plants. Does it fit the 3:1 Mendelian ratio?</p>
+<p class="hint">Try the sum on paper first. Then open the working.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-num-4">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-num-4"><input type="checkbox" id="chk-num-4" data-id="num-4"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><p>Total = 100. Expected tall = 3/4 × 100 = 75. Expected dwarf = 25.</p><div class="tw"><table><thead><tr><th>Class</th><th>O</th><th>E</th><th>(O − E)² / E</th></tr></thead><tbody><tr><td>Tall</td><td>70</td><td>75</td><td>25/75 = 0.333</td></tr><tr><td>Dwarf</td><td>30</td><td>25</td><td>25/25 = 1.000</td></tr><tr><td><b>Total</b></td><td>100</td><td>100</td><td><b>χ² = 1.33</b></td></tr></tbody></table></div><p>df = 2 − 1 = 1. Table value at 5% = 3.84. Calculated 1.33 is less than 3.84, so <b>H₀ is accepted</b>. The data fit the 3:1 ratio.</p><p class="trick"><span>Remember</span>Small χ² = observed is close to expected = good fit.</p></div></div>
+</article><article class="qcard" data-id="num-5" data-sec="num" data-b="1" hidden>
+<div class="qtop"><div class="num">05</div><div class="qlabel"><span class="kind">Numerical</span><span class="course">Biostatistics and Bioinformatics</span></div><div class="pills"><span class="pill">P1 · 1280</span><span class="pill lime">Added</span></div></div>
+<p class="q small">Spearman example: two judges rank 5 plant varieties. Judge 1: 1, 2, 3, 4, 5. Judge 2: 2, 1, 4, 3, 5. Find the rank correlation.</p>
+<p class="hint">Try the sum on paper first. Then open the working.</p>
+<div class="actions"><button type="button" class="show" aria-expanded="false" id="show-num-5">Show answer <span aria-hidden="true">↓</span></button><span class="nopeek">No peeking. You are building recall.</span><label class="got" for="chk-num-5"><input type="checkbox" id="chk-num-5" data-id="num-5"><span>Got it</span></label></div>
+<div class="answer" hidden><div class="ans"><div class="tw"><table><thead><tr><th>Variety</th><th>Rank 1</th><th>Rank 2</th><th>d</th><th>d²</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>2</td><td>−1</td><td>1</td></tr><tr><td>B</td><td>2</td><td>1</td><td>1</td><td>1</td></tr><tr><td>C</td><td>3</td><td>4</td><td>−1</td><td>1</td></tr><tr><td>D</td><td>4</td><td>3</td><td>1</td><td>1</td></tr><tr><td>E</td><td>5</td><td>5</td><td>0</td><td>0</td></tr><tr><td><b>Total</b></td><td></td><td></td><td>0</td><td><b>4</b></td></tr></tbody></table></div><p>ρ = 1 − 6Σd² / [n(n² − 1)] = 1 − (6 × 4) / (5 × 24) = 1 − 24/120 = <b>0.8</b>. A strong positive agreement between the two judges.</p><p class="trick"><span>Remember</span>Σd must be 0. Only Σd² goes in the formula.</p></div></div>
+</article></div>
+      <div class="empty" id="empty" hidden>Nothing to show with this filter. Try All papers.</div>
+      <div id="doubtview" hidden><div class="doubtcard"><h3>Where the answers came from</h3>
+<p>I searched your Notion for "Bioinformatics Theory" and nothing came up. I used your question paper PDF and standard textbook content instead. If you paste the text of that Notion page here, I will compare it with this and fix anything that does not match.</p>
+<h3>Check with your teacher</h3>
+<ul><li><b>1280, Part A, fill-in (ii):</b> I wrote <b>Computational biology</b>. If your book calls it Systems biology, use that.</li><li><b>1280, Part B, true/false (i):</b> 'Sample must always be a true representative'. I marked <b>True</b> because it is the aim of sampling. Some teachers mark it False because 'always' is too strong. Write one line of reason and you are safe.</li><li><b>1280, Part B, true/false (vi):</b> 'Mean is the preferred measure'. I marked <b>True</b>. For skewed data the median is better.</li><li><b>Standard deviation divisor:</b> for the ten nitrogen samples I used n − 1. For the grouped fish data I used N (step-deviation method). With N − 1 the fish SD is 1.37 instead of 1.36. Follow your class method.</li></ul>
+<h3>Spotted in the paper</h3>
+<ul><li>7157 asks for 'Coefficient of Variance'. The correct term is <b>coefficient of variation</b>.</li><li>7157 says statistical tables will be provided, so you will get t and χ² tables in the exam. Still know the method for df.</li></ul>
+<h3>Confirmed</h3>
+<ul><li><b>PlantPepDB</b> is a real database. Its paper is titled 'PlantPepDB: A manually curated plant peptide database' (Scientific Reports, 2020).</li></ul>
+<h3>Added by me</h3>
+<p>Extra abbreviations (EMBL, DDBJ, PAM, UPGMA), worked examples for chi-square and Spearman, a small UPGMA and dynamic programming example, and the full formula sheet. Cards with the lime <b>Added</b> tag are not in your paper.</p></div></div>
+      <div id="formulaview" hidden><p class="fintro">Tap <b>Copy notes</b> at the top to copy this whole sheet.</p><section class="fgroup"><h3>Central tendency</h3><p class="fsub">Where the middle of the data is.</p><div class="frow"><div class="fname">Mean (ungrouped)</div><div><span class="fx"><span class="xb">x̄</span> = Σx / n</span></div></div><div class="frow"><div class="fname">Mean (grouped)</div><div><span class="fx"><span class="xb">x̄</span> = Σfm / N</span><span class="fnote">m = class midpoint, N = Σf</span></div></div><div class="frow"><div class="fname">Mean (step deviation)</div><div><span class="fx"><span class="xb">x̄</span> = A + (Σfd / N) × h</span><span class="fnote">d = (m − A) / h, A = assumed mean</span></div></div><div class="frow"><div class="fname">Median (ungrouped)</div><div><span class="fx">Odd n: ((n + 1)/2)th value</span><span class="fnote">Even n: average of (n/2)th and (n/2 + 1)th values</span></div></div><div class="frow"><div class="fname">Median (grouped)</div><div><span class="fx">L + [(N/2 − cf) / f] × h</span><span class="fnote">L = lower limit of median class, cf = cumulative frequency before it</span></div></div><div class="frow"><div class="fname">Mode (grouped)</div><div><span class="fx">L + [(f₁ − f₀) / (2f₁ − f₀ − f₂)] × h</span><span class="fnote">f₁ = modal class frequency, f₀ and f₂ = before and after</span></div></div><div class="frow"><div class="fname">Empirical relation</div><div><span class="fx">Mode = 3 Median − 2 Mean</span></div></div><div class="frow"><div class="fname">Class midpoint</div><div><span class="fx">m = (lower + upper) / 2</span></div></div><div class="frow"><div class="fname">Number of classes (Sturges)</div><div><span class="fx">k = 1 + 3.322 log₁₀ N</span><span class="fnote">Class width = Range / k</span></div></div><p class="ftip"><span>Remember</span>Mean, Median, Mode = M-M-M, in order of how they pull toward outliers: Mean moves most.</p></section><section class="fgroup"><h3>Dispersion</h3><p class="fsub">How spread out the data are.</p><div class="frow"><div class="fname">Range</div><div><span class="fx">Max − Min</span><span class="fnote">Coefficient of range = (Max − Min) / (Max + Min)</span></div></div><div class="frow"><div class="fname">Quartile deviation</div><div><span class="fx">QD = (Q₃ − Q₁) / 2</span><span class="fnote">Coefficient = (Q₃ − Q₁) / (Q₃ + Q₁)</span></div></div><div class="frow"><div class="fname">Position of quartiles</div><div><span class="fx">Q₁ = ((n + 1)/4)th value, Q₃ = (3(n + 1)/4)th value</span></div></div><div class="frow"><div class="fname">Mean deviation</div><div><span class="fx">MD = Σ|x − <span class="xb">x̄</span>| / n</span></div></div><div class="frow"><div class="fname">Variance (sample)</div><div><span class="fx">s² = Σ(x − <span class="xb">x̄</span>)² / (n − 1)</span></div></div><div class="frow"><div class="fname">Variance (population)</div><div><span class="fx">σ² = Σ(x − μ)² / N</span></div></div><div class="frow"><div class="fname">Standard deviation</div><div><span class="fx">s = √s²</span></div></div><div class="frow"><div class="fname">SD shortcut</div><div><span class="fx">s = √{[Σx² − (Σx)²/n] / (n − 1)}</span><span class="fnote">Use when the mean is not a round number</span></div></div><div class="frow"><div class="fname">SD (grouped)</div><div><span class="fx">σ = h × √[Σfd²/N − (Σfd/N)²]</span></div></div><div class="frow"><div class="fname">Coefficient of variation</div><div><span class="fx">C.V. = (s / <span class="xb">x̄</span>) × 100</span><span class="fnote">Lower C.V. = more consistent</span></div></div><div class="frow"><div class="fname">Standard error of mean</div><div><span class="fx">SE = s / √n</span></div></div><div class="frow"><div class="fname">Normal curve</div><div><span class="fx"><span class="xb">x̄</span> ± 1s = 68%, ± 2s = 95%, ± 3s = 99.7%</span></div></div><p class="ftip"><span>Remember</span>Sample = n − 1 ('sample is shy, take one off'). Population or grouped textbook = N.</p></section><section class="fgroup"><h3>Correlation and regression</h3><p class="fsub">How two variables move together.</p><div class="frow"><div class="fname">Karl Pearson r</div><div><span class="fx">r = Σ(x − <span class="xb">x̄</span>)(y − ȳ) / √[Σ(x − <span class="xb">x̄</span>)² × Σ(y − ȳ)²]</span></div></div><div class="frow"><div class="fname">Pearson r (shortcut)</div><div><span class="fx">r = [nΣxy − ΣxΣy] / √{[nΣx² − (Σx)²][nΣy² − (Σy)²]}</span></div></div><div class="frow"><div class="fname">Spearman rank</div><div><span class="fx">ρ = 1 − 6Σd² / [n(n² − 1)]</span><span class="fnote">d = difference between ranks</span></div></div><div class="frow"><div class="fname">Regression line (y on x)</div><div><span class="fx">y = a + bx</span><span class="fnote">b = r × (s<sub>y</sub> / s<sub>x</sub>) = [nΣxy − ΣxΣy] / [nΣx² − (Σx)²], a = ȳ − b <span class="xb">x̄</span></span></div></div><div class="frow"><div class="fname">Range of r</div><div><span class="fx">−1 ≤ r ≤ +1</span><span class="fnote">r = 0 → no correlation. r² = coefficient of determination</span></div></div></section><section class="fgroup"><h3>Hypothesis tests</h3><p class="fsub">Pick the test, compute, compare with the table.</p><div class="frow"><div class="fname">Z test (one mean)</div><div><span class="fx">Z = (<span class="xb">x̄</span> − μ) / (σ / √n)</span><span class="fnote">n &gt; 30 or σ known</span></div></div><div class="frow"><div class="fname">Z test (two means)</div><div><span class="fx">Z = (<span class="xb">x̄</span>₁ − <span class="xb">x̄</span>₂) / √(σ₁²/n₁ + σ₂²/n₂)</span></div></div><div class="frow"><div class="fname">t test (one sample)</div><div><span class="fx">t = (<span class="xb">x̄</span> − μ) / (s / √n)</span><span class="fnote">df = n − 1</span></div></div><div class="frow"><div class="fname">t test (two samples)</div><div><span class="fx">t = (<span class="xb">x̄</span>₁ − <span class="xb">x̄</span>₂) / [s<sub>p</sub> √(1/n₁ + 1/n₂)]</span><span class="fnote">s<sub>p</sub>² = [(n₁ − 1)s₁² + (n₂ − 1)s₂²] / (n₁ + n₂ − 2) = (SS₁ + SS₂) / (n₁ + n₂ − 2), df = n₁ + n₂ − 2</span></div></div><div class="frow"><div class="fname">Paired t test</div><div><span class="fx">t = <span class="xb">d̄</span> / (s<sub>d</sub> / √n)</span><span class="fnote">df = n − 1</span></div></div><div class="frow"><div class="fname">F test (variances)</div><div><span class="fx">F = larger s² / smaller s²</span><span class="fnote">df = (n₁ − 1, n₂ − 1)</span></div></div><div class="frow"><div class="fname">Chi-square</div><div><span class="fx">χ² = Σ (O − E)² / E</span><span class="fnote">Goodness of fit df = k − 1. Contingency df = (r − 1)(c − 1)</span></div></div><div class="frow"><div class="fname">Expected count (contingency)</div><div><span class="fx">E = (row total × column total) / grand total</span></div></div><div class="frow"><div class="fname">Confidence interval</div><div><span class="fx"><span class="xb">x̄</span> ± t(α/2, df) × SE</span><span class="fnote">Large n: <span class="xb">x̄</span> ± 1.96 × SE for 95%</span></div></div><div class="frow"><div class="fname">Confidence and power</div><div><span class="fx">Confidence = (1 − α) × 100%. Power = 1 − β</span></div></div><div class="frow"><div class="fname">Decision rule</div><div><span class="fx">|calculated| &gt; table value → reject H₀</span></div></div><p class="ftip"><span>Remember</span>Big calculated value = rare by chance = reject H₀.</p></section><section class="fgroup"><h3>Table values worth remembering</h3><p class="fsub">The exam gives tables, but these save time.</p><div class="frow"><div class="fname">Z (two-tailed)</div><div><span class="fx">1.96 at 5%, 2.58 at 1%</span><span class="fnote">One-tailed 5% = 1.645</span></div></div><div class="frow"><div class="fname">t at 5% (two-tailed)</div><div><span class="fx">df 5 = 2.571, df 9 = 2.262, df 10 = 2.228, df 18 = 2.101, df 20 = 2.086, df ∞ = 1.96</span></div></div><div class="frow"><div class="fname">χ² at 5%</div><div><span class="fx">df 1 = 3.84, df 2 = 5.99, df 3 = 7.81, df 4 = 9.49</span></div></div></section><section class="fgroup"><h3>Probability</h3><p class="fsub">Only the basics.</p><div class="frow"><div class="fname">Addition rule</div><div><span class="fx">P(A or B) = P(A) + P(B) − P(A and B)</span></div></div><div class="frow"><div class="fname">Multiplication rule</div><div><span class="fx">P(A and B) = P(A) × P(B)</span><span class="fnote">when A and B are independent</span></div></div><div class="frow"><div class="fname">Binomial</div><div><span class="fx">P(r) = ⁿC<sub>r</sub> pʳ qⁿ⁻ʳ</span><span class="fnote">Mean = np, variance = npq, q = 1 − p</span></div></div></section><section class="fgroup"><h3>Sequence alignment and BLAST</h3><p class="fsub">Scores and statistics.</p><div class="frow"><div class="fname">Percent identity</div><div><span class="fx">(identical positions / alignment length) × 100</span></div></div><div class="frow"><div class="fname">Percent similarity</div><div><span class="fx">((identical + similar positions) / alignment length) × 100</span></div></div><div class="frow"><div class="fname">Alignment score</div><div><span class="fx">Σ(match and mismatch scores) − gap penalties</span></div></div><div class="frow"><div class="fname">Affine gap penalty</div><div><span class="fx">Gap of length k = o + e × (k − 1)</span><span class="fnote">o = opening, e = extension</span></div></div><div class="frow"><div class="fname">Needleman–Wunsch</div><div><span class="fx">F(i,j) = max{ F(i−1,j−1) + s(xᵢ,yⱼ), F(i−1,j) − d, F(i,j−1) − d }</span><span class="fnote">Start: F(0,0) = 0, F(i,0) = −i·d. Traceback from the bottom-right</span></div></div><div class="frow"><div class="fname">Smith–Waterman</div><div><span class="fx">F(i,j) = max{ 0, diagonal, up, left }</span><span class="fnote">Traceback from the highest cell until 0</span></div></div><div class="frow"><div class="fname">Substitution score (BLOSUM)</div><div><span class="fx">s(a,b) = 2 × log₂ [ p(a,b) / (p(a) × p(b)) ]</span><span class="fnote">observed pair frequency / expected by chance</span></div></div><div class="frow"><div class="fname">Bit score</div><div><span class="fx">S′ = (λS − ln K) / ln 2</span><span class="fnote">S = raw score, λ and K = constants of the matrix</span></div></div><div class="frow"><div class="fname">E-value</div><div><span class="fx">E = K·m·n·e^(−λS) = m·n·2^(−S′)</span><span class="fnote">m = query length, n = database size. Lower = better</span></div></div><div class="frow"><div class="fname">P-value</div><div><span class="fx">P = 1 − e^(−E)</span><span class="fnote">For small E, P ≈ E</span></div></div><div class="frow"><div class="fname">PAM and BLOSUM</div><div><span class="fx">PAMn = (PAM1)ⁿ. PAM250 ≈ 20% identity. BLOSUM62 default</span><span class="fnote">PAM high = distant. BLOSUM low = distant</span></div></div><div class="frow"><div class="fname">GC content</div><div><span class="fx">(G + C) / (A + T + G + C) × 100</span></div></div><p class="ftip"><span>Remember</span>E-value near 0 and high bit score = trust the hit.</p></section><section class="fgroup"><h3>Phylogenetics</h3><p class="fsub">Distances and trees.</p><div class="frow"><div class="fname">p-distance</div><div><span class="fx">p = number of differences / number of sites compared</span></div></div><div class="frow"><div class="fname">Jukes–Cantor distance</div><div><span class="fx">d = −(3/4) ln(1 − 4p/3)</span><span class="fnote">Corrects for repeated changes at the same site</span></div></div><div class="frow"><div class="fname">UPGMA update</div><div><span class="fx">d(AB, C) = [d(A,C) + d(B,C)] / 2</span><span class="fnote">Branch length = distance / 2</span></div></div><div class="frow"><div class="fname">Rooted trees for n taxa</div><div><span class="fx">(2n − 3)! / [2^(n−2) (n − 2)!]</span><span class="fnote">n = 4 → 15, n = 5 → 105</span></div></div><div class="frow"><div class="fname">Unrooted trees for n taxa</div><div><span class="fx">(2n − 5)! / [2^(n−3) (n − 3)!]</span><span class="fnote">n = 4 → 3, n = 5 → 15</span></div></div><div class="frow"><div class="fname">Bootstrap value</div><div><span class="fx">% of replicate trees (usually 1000) that show the same branch</span><span class="fnote">Above 70% is usually taken as reliable</span></div></div></section></div>
+      <p class="tick" id="tickline">Tick "Got it" when you can say it without looking.</p>
+      <div class="nav" id="navrow">
+        <button class="prev" type="button" id="prev">←&nbsp; Previous</button>
+        <span class="note" id="note"></span>
+        <button class="next" type="button" id="next">Next question <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <aside class="side" aria-label="Recall help">
+      <div class="recall">
+        <div class="rk">Less scrolling. More recall.</div>
+        <h3>Make it stick.</h3>
+        <div class="rs">A tiny routine for every question.</div>
+        <div class="step"><i>1</i><div><b>Think first</b><span>Give your memory a moment.</span></div></div>
+        <div class="step"><i>2</i><div><b>Reveal &amp; compare</b><span>Notice what you missed.</span></div></div>
+        <div class="step"><i>3</i><div><b>Mark "Got it"</b><span>Only if you can explain it back.</span></div></div>
+      </div>
+      <div class="stuck">
+        <h4>Stuck? That's part of learning.</h4>
+        <p>Save it in <a href="#doubts">Doubts</a>, then come back with a fresh pair of eyes.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot"><b>BIOINFORMATICS PYQ BATTLES</b><span>Progress, not perfection. One concept at a time.</span><span>2 papers / 80 questions</span></footer>
+</div>
+
+<script>
+(function(){
+  var KEY="bioinformatics-pyq-battles-got";
+  var INFO={"expand": ["Expand the abbreviations", "Full form first, then one line on what it does.", "1 mark each"], "fill": ["Fill in the blanks", "One blank. One small win. Try recalling before you reveal.", "1 mark each"], "tf": ["True or false", "Pick a side, then say why. The reason earns the mark.", "1 mark each"], "define": ["Define and explain symbols", "One or two lines is enough. Say it in your own words.", "1 mark each"], "diff": ["Differentiate", "Four points in a table. Short and sharp.", "4 to 5 marks each"], "notes": ["Short notes", "Four or five points. Add one example.", "4 to 5 marks each"], "long": ["Long questions", "Intro, points, diagram or table. Go step by step.", "6 to 12 marks"], "num": ["Numericals", "Do it on paper first. Then open the working and match each step.", "8 to 12 marks"], "formulas": ["Formula cheat sheet", "Every important formula in one place, grouped by topic.", ""], "doubts": ["Doubts", "Things to check with your teacher, and what I added.", ""]};
+  var SECMAP={"expand": "ex", "fill": "fill", "tf": "tf", "define": "def", "diff": "diff", "notes": "sn", "long": "lg", "num": "num"};
+  var views=["expand","fill","tf","define","diff","notes","long","num","formulas","doubts"];
+  var got={};
+  try{got=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){got={}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(got))}catch(e){}}
+
+  var cards=[].slice.call(document.querySelectorAll(".qcard"));
+  var tabs=[].slice.call(document.querySelectorAll("#tabs a"));
+  var filter="all", hideDone=false, auto=false, round=null, idx=0, lastView=null, skip=false;
+
+  function $(id){return document.getElementById(id)}
+  function cur(){var h=(location.hash||"").slice(1);return views.indexOf(h)>-1?h:"expand"}
+  function secCards(v){var k=SECMAP[v];return cards.filter(function(c){return c.dataset.sec===k})}
+  function passes(c){
+    if(filter!=="all"&&c.dataset.b.split(" ").indexOf(filter)<0)return false;
+    if(hideDone&&got[c.dataset.id])return false;
+    return true;
+  }
+  function seq(v){
+    if(round&&round.view===v)return round.list.map(function(id){return cards.filter(function(c){return c.dataset.id===id})[0]});
+    return secCards(v).filter(passes);
+  }
+  function firstUndone(list){
+    for(var i=0;i<list.length;i++){if(!got[list[i].dataset.id])return i}
+    return 0;
+  }
+  function setAnswer(c,open){
+    var a=c.querySelector(".answer"), b=c.querySelector(".show");
+    a.hidden=!open;b.setAttribute("aria-expanded",open);
+    b.firstChild.nodeValue=open?"Hide answer ":"Show answer ";
+    b.lastChild.textContent=open?"↑":"↓";
+  }
+  function render(){
+    var v=cur(), isP=(v==="doubts"||v==="formulas");
+    tabs.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+v?"true":"false")});
+    var info=INFO[v];
+    $("sectitle").textContent=info[0];
+    $("secsub").textContent=info[1];
+    $("secmarks").textContent=info[2]||"";
+    $("secmarks").hidden=!info[2];
+    $("filters").hidden=isP;
+    $("navrow").hidden=isP;$("tickline").hidden=isP;
+    $("doubtview").hidden=(v!=="doubts");
+    $("formulaview").hidden=(v!=="formulas");
+    cards.forEach(function(c){c.hidden=true});
+    if(isP){$("empty").hidden=true;updateProgress();return}
+    var list=seq(v);
+    if(v!==lastView){idx=firstUndone(list);lastView=v}
+    if(idx>=list.length)idx=Math.max(0,list.length-1);
+    $("empty").hidden=list.length>0;
+    $("navrow").hidden=list.length===0;
+    var c=list[idx];
+    if(c){
+      c.hidden=false;
+      var box=c.querySelector("input[type=checkbox]");box.checked=!!got[c.dataset.id];
+      setAnswer(c,auto);
+    }
+    var inRound=round&&round.view===v;
+    $("note").textContent=list.length?((inRound?"Quick round · ":"Question ")+(idx+1)+" of "+list.length):"";
+    $("prev").disabled=idx<=0;
+    var last=idx>=list.length-1;
+    $("next").disabled=last;
+    $("next").firstChild.nodeValue=last?"That's the last one ":"Next question ";
+    $("next").hidden=false;
+    if(last&&list.length&&idx===0){$("note").textContent=list.length+" of "+list.length}
+    updateProgress();
+  }
+  function updateProgress(){
+    var total=cards.length,n=cards.filter(function(c){return got[c.dataset.id]}).length;
+    $("pn").textContent=n+" / "+total+" done";
+    $("barfill").style.width=(total?n*100/total:0)+"%";
+  }
+  function go(d){
+    var list=seq(cur());
+    var n=idx+d;if(n<0||n>=list.length)return;
+    idx=n;render();
+    var w=$("sectitle");if(w&&w.scrollIntoView){try{w.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}}
+  }
+
+  cards.forEach(function(c){
+    c.querySelector(".show").addEventListener("click",function(){setAnswer(c,c.querySelector(".answer").hidden)});
+    c.querySelector("input[type=checkbox]").addEventListener("change",function(e){
+      if(e.target.checked)got[c.dataset.id]=1;else delete got[c.dataset.id];
+      save();updateProgress();
+    });
+  });
+  $("prev").addEventListener("click",function(){go(-1)});
+  $("next").addEventListener("click",function(){go(1)});
+  $("battles").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    filter=b.dataset.f;round=null;idx=0;lastView=null;
+    [].forEach.call(this.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    render();
+  });
+  $("hidedone").addEventListener("click",function(){
+    hideDone=!hideDone;this.setAttribute("aria-pressed",hideDone);round=null;lastView=null;render();
+  });
+  $("revealall").addEventListener("click",function(){
+    auto=!auto;this.setAttribute("aria-pressed",auto);this.textContent=auto?"Hide all":"Reveal all";render();
+  });
+  $("quick").addEventListener("click",function(){
+    var v=cur();if(v==="doubts"||v==="formulas"){skip=true;location.hash="#expand";v="expand"}
+    var list=secCards(v).filter(passes).filter(function(c){return !got[c.dataset.id]}).slice(0,5);
+    if(!list.length){round=null;lastView=null;render();return}
+    round={view:v,list:list.map(function(c){return c.dataset.id})};
+    idx=0;lastView=v;render();
+    var w=$("sectitle");if(w&&w.scrollIntoView){try{w.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}}
+  });
+  $("copybtn").addEventListener("click",function(){
+    var v=cur();if(v==="doubts")return;
+    var txt=(v==="formulas")?$("formulaview").innerText:secCards(v).filter(passes).map(function(c){
+      return c.querySelector(".q").textContent.trim()+"\n"+c.querySelector(".ans").textContent.replace(/\s+/g," ").trim();
+    }).join("\n\n");
+    var lab=$("copylab");
+    function done(ok){lab.textContent=ok?"Copied":"Copy blocked";setTimeout(function(){lab.textContent="Copy notes"},1600)}
+    try{navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  });
+  window.addEventListener("hashchange",function(){if(skip){skip=false;render();return}round=null;lastView=null;render();window.scrollTo(0,0)});
+  document.addEventListener("keydown",function(e){
+    if(e.target&&/input|textarea|select/i.test(e.target.tagName))return;
+    if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
+  });
+  render();
+})();
+</script>
+
+</body></html>
