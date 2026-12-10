@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080b0c;--panel:#101617;--muted:#9aa7a0;--white:#f4f7f1;--lime:#d9f58a;--green:#164b3a;--line:rgba(220,245,210,.14);--zoo:#b4e7ff;--bot:#d9f58a}
+:root{--bg:#080b0c;--panel:#101617;--muted:#9aa7a0;--white:#f4f7f1;--lime:#d9f58a;--green:#164b3a;--line:rgba(220,245,210,.14);--zoo:#b4e7ff;--bot:#d9f58a;--bio:#a7dfcf}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(to bottom,black,transparent 92%)}
 .ambient{position:fixed;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.14;pointer-events:none;animation:float 9s ease-in-out infinite alternate}.a1{background:#41a77c;top:-230px;left:-180px}.a2{background:#a9d54e;right:-240px;bottom:-280px;animation-delay:-4s}@keyframes float{to{transform:translate(70px,55px) scale(1.15)}}
@@ -20,6 +20,31 @@ main{width:min(1120px,calc(100% - 40px));margin:auto;position:relative;z-index:1
 .footer{display:flex;justify-content:space-between;gap:16px;padding:50px 0 30px;margin-top:16px;color:#748179;font-size:11px;letter-spacing:.09em;text-transform:uppercase}.footer strong{font-weight:600;color:#aab8ad}.flash{position:fixed;inset:0;z-index:5;pointer-events:none;background:#d9f58a;opacity:0;transform:scaleY(0);transform-origin:bottom;transition:transform .28s,opacity .28s}.flash.go{opacity:.12;transform:scaleY(1)}
 @media(max-width:700px){main{width:min(100% - 28px,520px)}.top{height:72px}.term{font-size:9px}.hero{padding:68px 0 38px}h1{font-size:clamp(48px,15vw,72px)}.intro{font-size:14px}.arena-grid{grid-template-columns:1fr;gap:13px}.arena{min-height:245px;padding:23px}.arena h2{font-size:32px;margin-top:23px}.bottom{left:23px;right:23px;bottom:20px}.footer{padding-top:35px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.arena.bio{--glow:var(--bio);padding:0;display:block;min-height:300px}
+.bio-reel,.bio-live{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.bio-reel{z-index:2;background:#0a0d0c;opacity:1;transition:opacity .65s ease,visibility .65s ease}
+.bio-frame{width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:#0a0d0c}
+.skip-reel{position:absolute;right:17px;top:16px;border:1px solid rgba(225,245,235,.2);border-radius:999px;padding:8px 12px;background:rgba(7,12,12,.58);backdrop-filter:blur(12px);color:#dce9e2;font:600 10px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.skip-reel:hover{background:rgba(167,223,207,.14);border-color:#a7dfcf}
+.bio-live{display:block;padding:28px;text-decoration:none;color:inherit;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s ease,visibility .7s ease;z-index:1}
+.bio.arena-ready .bio-reel{opacity:0;visibility:hidden;pointer-events:none}
+.bio.arena-ready .bio-live{opacity:1;visibility:visible;pointer-events:auto}
+.bio-live h2{font-family:'Space Grotesk',sans-serif;font-size:36px;letter-spacing:-.055em;margin:32px 0 7px}
+.bio-live p{color:#a5b1a9;font-size:14px;margin:0;max-width:300px;line-height:1.65}
+.bio .bio-live:before{content:"";position:absolute;inset:-1px;background:radial-gradient(circle at 80% 5%,color-mix(in srgb,var(--glow) 19%,transparent),transparent 45%);opacity:.75;z-index:-1}
+.bio .bio-live:after{content:"";position:absolute;width:220px;height:220px;border:1px solid color-mix(in srgb,var(--glow) 22%,transparent);border-radius:50%;right:-84px;bottom:-115px;box-shadow:0 0 0 22px color-mix(in srgb,var(--glow) 4%,transparent),0 0 0 44px color-mix(in srgb,var(--glow) 3%,transparent);transition:transform .6s;pointer-events:none}
+.bio.arena-ready:hover .bio-live:after{transform:scale(1.18)}
+.bio.arena-ready:hover{transform:translateY(-7px);border-color:color-mix(in srgb,var(--glow) 65%,transparent);box-shadow:0 18px 70px color-mix(in srgb,var(--glow) 12%,transparent)}
+.bio-actions{display:flex;align-items:center;gap:10px}
+.replay-reel{width:30px;height:30px;border:1px solid color-mix(in srgb,var(--glow) 35%,transparent);border-radius:50%;display:grid;place-items:center;color:var(--glow);cursor:pointer;transition:transform .25s,background .25s}
+.replay-reel svg{width:15px;height:15px}
+.replay-reel:hover{transform:rotate(-35deg);background:color-mix(in srgb,var(--glow) 12%,transparent)}
+.bio .bio-live .bottom{color:var(--glow)}
+.bio .bio-live .arrow{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--glow) 35%,transparent);border-radius:50%;display:grid;place-items:center;font-size:19px;transition:transform .3s,background .3s}
+.bio.arena-ready:hover .arrow{transform:translateX(4px);background:color-mix(in srgb,var(--glow) 12%,transparent)}
+@media(max-width:700px){.arena.bio{min-height:245px}.bio-live{padding:23px}.bio-live h2{font-size:32px;margin-top:23px}.bio-frame{object-fit:contain}.skip-reel{top:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){.bio-reel,.bio-live{transition:none!important}}
 </style>
 </head>
 <body>
@@ -29,12 +54,31 @@ main{width:min(1120px,calc(100% - 40px));margin:auto;position:relative;z-index:1
 <section class="hero"><div class="eyebrow"><i class="pulse"></i> THE ARENA IS OPEN <i class="pulse"></i></div><h1><span class="title-line">YOUR SYLLABUS.</span><span class="title-line accent">YOUR BATTLE.</span></h1><p class="intro">Two subjects. One mission: own your semester. Choose your arena, sharpen your recall, and turn those PYQs into your strongest weapon.</p><div class="instruction">CHOOSE YOUR BATTLE <span>✳</span> BUILD YOUR AURA</div></section>
 <section class="arena-grid" aria-label="Choose a subject">
 <a class="arena zoo" href="zoology.html"><div class="arena-head"><span class="index">ARENA 01 / ZOOLOGY</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-2.5 3-6 5-6 9a6 6 0 0 0 12 0c0-4-3.5-6-6-9Z"/><path d="M9 14c.4 1.5 1.4 2.2 3 2.2"/><path d="M5 5 3 3m16 2 2-2"/></svg></span></div><h2>ZOO BATTLE</h2><p>Cells, systems, concepts &amp; every question between you and that perfect recall.</p><div class="bottom"><span>Enter zoology arena</span><span class="arrow">↗</span></div></a>
-<a class="arena bot" href="botany.html"><div class="arena-head"><span class="index">ARENA 02 / BOTANY</span><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 3.5C12 3 5 5 4 12c-.7 4.8 3.4 7.5 7.5 6.5 6.8-1.7 8.5-8.5 9-15Z"/><path d="M3 21c4-6 8-9 14-13"/><path d="M8 15c-1.5-2.4-1.3-4.7-1.3-4.7M12 11c2.2.1 4.3 1.1 4.3 1.1"/></svg></span></div><h2>BOTANY BATTLE</h2><p>Plant cells, development, structures &amp; the PYQs you’re about to absolutely own.</p><div class="bottom"><span>Enter botany arena</span><span class="arrow">↗</span></div></a>
+<div class="arena bio" id="bio-arena" data-stage="1" aria-live="polite">
+<div class="bio-reel" id="bio-reel"><img class="bio-frame" id="bio-frame" src="boatny.gif" alt="Armored character pulls away the Botany Battle card"><button class="skip-reel" id="skip-reel" type="button">Skip ↗</button></div>
+<a class="bio-live" id="bio-live" href="Bioinformatics.html" aria-label="Enter Bioinformatics Battle">
+<div class="arena-head"><span class="index">ARENA 02 / BIOINFORMATICS</span><span class="icon bio-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 5 10 13 10 18M17 3C17 8 7 16 7 21"/><path d="M7 6h10M6.5 10h11M6.5 14h11M7 18h10"/></svg></span></div>
+<h2>BIOINFORMATICS BATTLE</h2><p>Decode biological data, master statistics &amp; turn every sequence into a winning move.</p>
+<div class="bottom"><span>Enter bioinformatics arena</span><span class="bio-actions"><span class="replay-reel" id="replay-reel" role="button" tabindex="0" aria-label="Replay entrance animation" title="Replay animation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.3-5.7L20 9"/></svg></span><span class="arrow">↗</span></span></div>
+</a></div>
 </section>
 <footer class="footer"><span>Built for the ones who show up.</span><strong>LEARN · RECALL · CONQUER</strong></footer>
 </main>
 <script>
-(function(){document.querySelectorAll('.arena').forEach(function(card){card.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();var f=document.getElementById('flash');f.classList.add('go');setTimeout(function(){location.href=card.href},180)})})})();
+(function(){
+var arena=document.getElementById('bio-arena'),frame=document.getElementById('bio-frame'),skip=document.getElementById('skip-reel'),replay=document.getElementById('replay-reel'),timers=[];
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function showLive(){clearTimers();arena.classList.add('arena-ready');arena.dataset.stage='3';}
+function play(){clearTimers();arena.classList.remove('arena-ready');arena.dataset.stage='1';frame.src='boatny.gif?replay='+Date.now();if(reduced){showLive();return;}timers.push(setTimeout(function(){arena.dataset.stage='2';frame.src='bioinformatics.gif?replay='+Date.now();timers.push(setTimeout(showLive,3500));},3500));}
+skip.addEventListener('click',function(e){e.stopPropagation();showLive();});
+function replayPlay(e){e.preventDefault();e.stopPropagation();play();}
+replay.addEventListener('click',replayPlay);
+replay.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){replayPlay(e);}});
+play();
+document.querySelector('.zoo').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();var f=document.getElementById('flash');f.classList.add('go');setTimeout(function(){location.href='zoology.html';},180);});
+document.getElementById('bio-live').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(e.target.closest('#replay-reel'))return;e.preventDefault();var f=document.getElementById('flash');f.classList.add('go');setTimeout(function(){location.href='Bioinformatics.html';},180);});
+})();
 </script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
